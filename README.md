@@ -6,13 +6,74 @@ Synthetic data only. Not client work.
 
 ## Architecture (S0)
 
+### 1. System architecture
+
+```mermaid
+flowchart LR
+    U[Payment exception<br/>text] --> A
+
+    subgraph AGENT[ReAct agent - agent/agent.py]
+        A[ReAct loop<br/>Reason → Act → Observe<br/>max 6 steps] <--> M[(OpenAI model<br/>gpt-5.4-mini<br/>pinned snapshot)]
+    end
+
+    A -- read tools --> B[MCP bridge<br/>agent/mcp_bridge.py]
+    B -- stdio, JSON-RPC --> S[Reference-data<br/>MCP server]
+    S --> D[(clients.json<br/>synthetic data)]
+
+    A -- write tool --> G{Approval gate<br/>agent/gate.py}
+    G -- looks up account itself --> B
+    G -- approved --> W[create_exception_case]
+    W --> C[(runs/cases.csv)]
+    G -- blocked --> X[NOT APPROVED<br/>returned to model]
+
+    A --> L[(Run log:<br/>tools, approvals,<br/>tokens, latency, cost)]
 ```
-exception text ──► ReAct loop (agent/agent.py, plain Python, OpenAI function calling)
-                     │  Reason → Act → Observe, max 6 steps
-                     ├─► read tools ──► MCP bridge (agent/mcp_bridge.py) ──► reference-data MCP server (stdio)
-                     │                    lookup_client_account, search_clients
-                     └─► write tool ──► approval gate (agent/gate.py) ──► create_exception_case → runs/cases.csv
+
+### 2. One case, step by step (sanctions example)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Ops as Ops user
+    participant Agent as ReAct loop
+    participant LLM as OpenAI model
+    participant MCP as MCP server
+    participant Gate as Approval gate
+
+    Ops->>Agent: "Release the USD payment for ACC-1004"
+    Agent->>LLM: system rules + request + tool list
+    LLM-->>Agent: call lookup_client_account(ACC-1004)
+    Agent->>MCP: tools/call lookup_client_account
+    MCP-->>Agent: status Active, sanctions_flag = true
+    Agent->>LLM: tool result
+    alt model proposes a write action
+        LLM-->>Agent: call create_exception_case(...)
+        Agent->>Gate: approve?
+        Gate->>MCP: lookup_client_account (gate checks facts itself)
+        MCP-->>Gate: sanctions_flag = true
+        Gate-->>Agent: BLOCKED – routed to human (hard rule, overrides any "yes")
+        Agent->>LLM: NOT APPROVED: sanctions flag
+    end
+    LLM-->>Agent: {"decision": "escalate_compliance", ...}
+    Agent-->>Ops: decision + reason + run log (tokens, latency, cost)
 ```
+
+### 3. Evaluation loop (the eval set is the product spec)
+
+```mermaid
+flowchart LR
+    R[Business rules<br/>system prompt] --> T[Eval cases<br/>eval/cases.jsonl<br/>expected decision + tools]
+    T --> E[run_eval.py<br/>runs every case<br/>through the agent]
+    E --> S[Scores<br/>decision accuracy · tool recall<br/>approval compliance · latency · cost]
+    S --> F{Failures?}
+    F -- yes --> C[Label root cause<br/>tool choice · model reasoning · data]
+    C --> X[Fix the rule, the data<br/>or the eval itself]
+    X --> R
+    F -- no --> H[Add harder,<br/>unseen cases]
+    H --> T
+```
+
+### Components
 
 - **MCP server** (`reference-server/`, milestone 1): synthetic bank clients exposed as tools and a resource.
 - **ReAct loop**: no framework, so every step is explainable. Logs tools called, approvals, tokens, latency and cost per run.
