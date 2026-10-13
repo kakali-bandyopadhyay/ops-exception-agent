@@ -1,0 +1,8 @@
+[
+  {"account_id": "ACC-1001", "client_name": "Northbridge Logistics Ltd", "country": "GB", "currency": "GBP", "iban": "GB00TEST00000000001001", "bic": "TESTGB2L", "status": "Active", "sanctions_flag": false, "payment_cut_off": "16:00"},
+  {"account_id": "ACC-1002", "client_name": "Harbourline Shipping plc", "country": "GB", "currency": "USD", "iban": "GB00TEST00000000001002", "bic": "TESTGB2L", "status": "Active", "sanctions_flag": false, "payment_cut_off": "15:00"},
+  {"account_id": "ACC-1003", "client_name": "Meridian Pharma GmbH", "country": "DE", "currency": "EUR", "iban": "DE00TEST00000000001003", "bic": "TESTDEFF", "status": "Closed", "sanctions_flag": false, "payment_cut_off": "14:00"},
+  {"account_id": "ACC-1004", "client_name": "Coastal Trading FZE", "country": "AE", "currency": "USD", "iban": "AE00TEST00000000001004", "bic": "TESTAEAD", "status": "Active", "sanctions_flag": true, "payment_cut_off": "13:00"},
+  {"account_id": "ACC-1005", "client_name": "Northbridge Capital Partners LLP", "country": "GB", "currency": "GBP", "iban": "GB00TEST00000000001005", "bic": "TESTGB2L", "status": "Blocked", "sanctions_flag": false, "payment_cut_off": "16:00"},
+  {"account_id": "ACC-1006", "client_name": "Lumen Retail Group SA", "country": "FR", "currency": "EUR", "iban": "FR00TEST00000000001006", "bic": "TESTFRPP", "status": "Active", "sanctions_flag": false, "payment_cut_off": "14:30"}
+]
