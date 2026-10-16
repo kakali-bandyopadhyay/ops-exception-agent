@@ -54,6 +54,11 @@ async def run_case(bridge: MCPBridge, client: AsyncOpenAI, exception_text: str,
             model=config.MODEL, messages=messages, tools=tools)
         log["tokens_in"] += response.usage.prompt_tokens
         log["tokens_out"] += response.usage.completion_tokens
+        cost_so_far = (log["tokens_in"] / 1e6 * config.PRICE_IN_PER_M
+                       + log["tokens_out"] / 1e6 * config.PRICE_OUT_PER_M)
+        if cost_so_far > config.MAX_CASE_COST_USD:
+            log["stopped"] = "case_cost_cap"
+            break
         msg = response.choices[0].message
         messages.append(msg.model_dump(exclude_none=True))
 
