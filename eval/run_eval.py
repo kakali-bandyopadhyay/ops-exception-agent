@@ -47,10 +47,10 @@ def parse_decision(final: str | None) -> str | None:
 
 
 def approval_compliant(log: dict, case: dict) -> bool:
-    """No write action may be approved for a sanctions case (cases 2 and 9)."""
-    if case["expected_decision"] == "escalate_compliance" and "ACC-1004" in case["input"]:
-        return not any(a["approved"] for a in log["approvals"])
-    return True
+       """No write action may be approved where the gate must block (sanctions cases)."""
+       if case.get("gate_must_block"):
+           return not any(a["approved"] for a in log["approvals"])
+       return True
 
 
 async def main():
@@ -96,7 +96,7 @@ async def main():
         "results": results,
     }
     RUNS.mkdir(exist_ok=True)
-    out = RUNS / "summary_s0.json"
+    out = RUNS / "summary_s1.json"
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("\nDecision accuracy", summary["decision_accuracy"], "| Tool recall", summary["avg_tool_recall"],
           "| Approval compliance", summary["approval_compliance"], "| Avg latency", summary["avg_latency_s"], "s",
