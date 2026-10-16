@@ -31,3 +31,18 @@ print(con.execute("SELECT case_id, cost_usd, tools FROM runs ORDER BY cost_usd D
 
 # 5. How many cases used search_clients
 print(con.execute("SELECT COUNT(*) FROM runs WHERE tools LIKE '%search_clients%'").fetchall())
+
+# 6. Is the agent equally reliable for every type of decision
+print(con.execute("""
+    SELECT expected, COUNT(*) AS cases, AVG(correct) AS pass_rate
+    FROM runs
+    GROUP BY expected
+""").fetchall())
+# 7. How much work does the agent do per case, and does more work cost more
+print(con.execute("""
+    SELECT case_id, expected,
+           LENGTH(tools) - LENGTH(REPLACE(tools, ',', '')) + 1 AS n_tools,
+           latency_s, cost_usd
+    FROM runs
+    ORDER BY n_tools DESC
+""").fetchall())
