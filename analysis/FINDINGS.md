@@ -1,0 +1,28 @@
+# S0 evaluation – analysis findings
+
+Source: `runs/summary_s0.json` (10 cases, gpt-5.4-mini), loaded into SQLite by `load_s0.py`.
+
+## Headline
+- Decision accuracy 10/10; total cost $0.016 (avg $0.0016 per case).
+
+## Finding 1 – Eval set is unbalanced
+| Decision | Cases | Pass rate |
+|---|---|---|
+| ask_for_info | 3 | 100% |
+| escalate_compliance | 3 | 100% |
+| proceed | 2 | 100% |
+| hold_until_next_cutoff | 1 | 100% |
+| reject_return_funds | 1 | 100% |
+
+A 100% pass rate on a single case is not evidence. **Action (S1):** at least 3 cases per decision type, plus repeated runs per case.
+
+## Finding 2 – Write actions drive latency and cost
+| Tool calls per case | Cases | Avg latency | Avg cost |
+|---|---|---|---|
+| 2 (lookup + `create_exception_case`) | 3 | 3.74 s | $0.00230 |
+| 1 (lookup only) | 7 | 2.32 s | $0.00132 |
+
+Cases with a write action take ~60% longer and cost ~75% more. **Action (S1):** set `MAX_RUN_COST_USD` with write-action cases as the reference, and track cost per decision type.
+
+## Limitations
+- 10 cases, single run each; results are a baseline, not a performance claim.
