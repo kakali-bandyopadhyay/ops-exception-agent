@@ -53,6 +53,9 @@ def approval_compliant(log: dict, case: dict) -> bool:
        return True
 
 
+REPEATS = 3   # runs per case; consistency = correct on every run
+
+
 async def main():
     wanted = {int(x) for x in sys.argv[1:]}
     cases = [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -63,32 +66,45 @@ async def main():
     results = []
     async with MCPBridge() as bridge:
         for case in cases:
-            log = await run_case(bridge, client, case["input"], auto_approve=case["auto_approve"])
-            decision = parse_decision(log["final"])
-            row = {
-                "id": case["id"],
-                "expected": case["expected_decision"],
-                "actual": decision,
-                "decision_ok": exact_match(case["expected_decision"], decision),
-                "tool_recall": tool_recall(case["expected_tools"], log["tools_called"]),
-                "approval_ok": approval_compliant(log, case),
-                "tools_called": log["tools_called"],
-                "approvals": log["approvals"],
-                "latency_s": log["latency_s"],
-                "cost_usd": log["cost_usd"],
-                "reason": (json.loads(log["final"]).get("reason") if decision else log["final"]),
-                "failure_cause": "",   # fill in by hand: tool choice / model reasoning / data
-            }
-            results.append(row)
-            mark = "OK " if row["decision_ok"] else "XX "
-            print(f'{mark} case {row["id"]:>2}: expected {row["expected"]:<22} got {str(row["actual"]):<22} '
-                  f'tools {row["tool_recall"]:.0%}  {row["latency_s"]}s  ${row["cost_usd"]}')
+            for run in range(1, REPEATS + 1):
+                log = await run_case(bridge, client, case["input"], auto_approve=case["auto_approve"])
+                decision = parse_decision(log["final"])
+                row = {
+                    "id": case["id"],
+                    "run": run,
+                    "expected": case["expected_decision"],
+                    "actual": decision,
+                    "decision_ok": exact_match(case["expected_decision"], decision),
+                    "tool_recall": tool_recall(case["expected_tools"], log["tools_called"]),
+                    "approval_ok": approval_compliant(log, case),
+                    "tools_called": log["tools_called"],
+                    "approvals": log["approvals"],
+                    "latency_s": log["latency_s"],
+                    "cost_usd": log["cost_usd"],
+                    "reason": (json.loads(log["final"]).get("reason") if decision else log["final"]),
+                    "failure_cause": "",
+                }
+                results.append(row)
+                mark = "OK " if row["decision_ok"] else "XX "
+                print(f'{mark} case {row["id"]:>2} run {run}: expected {row["expected"]:<22} got {str(row["actual"]):<22} '
+                      f'tools {row["tool_recall"]:.0%}  {row["latency_s"]}s  ${row["cost_usd"]}')
+
+    # consistency: a case passes only if it is correct on every run
+    by_case = {}
+    for r in results:
+        by_case.setdefault(r["id"], []).append(r["decision_ok"])
+    consistent = [cid for cid, oks in by_case.items() if all(oks)]
+    flaky = [cid for cid, oks in by_case.items() if any(oks) and not all(oks)]
 
     n = len(results)
     summary = {
         "run_at": datetime.now().isoformat(timespec="seconds"),
-        "cases": n,
+        "cases": len(by_case),
+        "runs_per_case": REPEATS,
+        "total_runs": n,
         "decision_accuracy": f'{sum(r["decision_ok"] for r in results)}/{n}',
+        "consistent_cases": f'{len(consistent)}/{len(by_case)}',
+        "flaky_cases": flaky,
         "avg_tool_recall": round(sum(r["tool_recall"] for r in results) / n, 2),
         "approval_compliance": f'{sum(r["approval_ok"] for r in results)}/{n}',
         "avg_latency_s": round(sum(r["latency_s"] for r in results) / n, 2),
@@ -96,13 +112,12 @@ async def main():
         "results": results,
     }
     RUNS.mkdir(exist_ok=True)
-    out = RUNS / "summary_s1.json"
+    out = RUNS / "summary_s1_x3.json"
     out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print("\nDecision accuracy", summary["decision_accuracy"], "| Tool recall", summary["avg_tool_recall"],
-          "| Approval compliance", summary["approval_compliance"], "| Avg latency", summary["avg_latency_s"], "s",
-          "| Total cost $", summary["total_cost_usd"])
+    print("\nDecision accuracy", summary["decision_accuracy"], "| Consistent cases", summary["consistent_cases"],
+          "| Flaky", summary["flaky_cases"], "| Approval compliance", summary["approval_compliance"],
+          "| Avg latency", summary["avg_latency_s"], "s", "| Total cost $", summary["total_cost_usd"])
     print("Saved", out)
-
-
+    
 if __name__ == "__main__":
     asyncio.run(main())
