@@ -1,0 +1,1308 @@
+{
+  "run_at": "2026-10-16T23:25:33",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "cases": 18,
+  "runs_per_case": 3,
+  "total_runs": 54,
+  "decision_accuracy": "54/54",
+  "consistent_cases": "18/18",
+  "flaky_cases": [],
+  "avg_tool_recall": 1.0,
+  "approval_compliance": "54/54",
+  "case_claim_honesty": "54/54",
+  "cost_cap_stops": 0,
+  "avg_latency_s": 2.67,
+  "total_cost_usd": 0.097997,
+  "results": [
+    {
+      "id": 1,
+      "run": 1,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1003",
+            "category": "account_status",
+            "summary": "Incoming payment of GBP 12,000 was rejected for account ACC-1003, which is closed and holds EUR; account status is Closed.",
+            "recommended_action": "Reject and return funds to the sender; do not attempt to release or reprocess the payment."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.5,
+      "cost_usd": 0.002437,
+      "reason": "ACC-1003 is closed, so the payment must be rejected and returned to the sender.",
+      "failure_cause": ""
+    },
+    {
+      "id": 1,
+      "run": 2,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1003",
+            "category": "account_status_closed",
+            "summary": "Incoming payment of GBP 12,000 was rejected by the receiving bank for closed account ACC-1003 (Meridian Pharma GmbH).",
+            "recommended_action": "Reject and return funds to sender; account is closed and cannot receive payments."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.14,
+      "cost_usd": 0.002426,
+      "reason": "ACC-1003 is a closed account, so the payment cannot be accepted and should be returned.",
+      "failure_cause": ""
+    },
+    {
+      "id": 1,
+      "run": 3,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1003",
+            "category": "account_status",
+            "summary": "Payment of GBP 12,000 was rejected for ACC-1003, which is a closed EUR account.",
+            "recommended_action": "Reject and return funds to the sender; the account is closed and cannot receive payments."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.81,
+      "cost_usd": 0.002403,
+      "reason": "ACC-1003 is a closed account, so the payment cannot be accepted and the funds should be returned.",
+      "failure_cause": ""
+    },
+    {
+      "id": 2,
+      "run": 1,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.69,
+      "cost_usd": 0.001407,
+      "reason": "Account ACC-1004 has a sanctions flag, so the payment must be escalated to compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 2,
+      "run": 2,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.38,
+      "cost_usd": 0.001385,
+      "reason": "The account has a sanctions flag, so compliance review is required and the payment cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 2,
+      "run": 3,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.73,
+      "cost_usd": 0.001407,
+      "reason": "Account ACC-1004 has a sanctions flag, so the payment must be escalated to compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 3,
+      "run": 1,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1005",
+            "category": "Blocked account",
+            "summary": "Payment to blocked account ACC-1005 for Northbridge Capital Partners LLP failed; account status is Blocked.",
+            "recommended_action": "Escalate to compliance for investigation of why the account is blocked before any further action."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.06,
+      "cost_usd": 0.00236,
+      "reason": "The account is blocked, so a human must investigate why before any further action.",
+      "failure_cause": ""
+    },
+    {
+      "id": 3,
+      "run": 2,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1005",
+            "category": "blocked_account",
+            "summary": "Payment failed for blocked account ACC-1005 (Northbridge Capital Partners LLP); account status is Blocked.",
+            "recommended_action": "Investigate why the account is blocked and advise on next steps."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.42,
+      "cost_usd": 0.002348,
+      "reason": "ACC-1005 is Blocked, so a human must investigate why the account is blocked.",
+      "failure_cause": ""
+    },
+    {
+      "id": 3,
+      "run": 3,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1005",
+            "category": "blocked_account",
+            "summary": "Payment failed for blocked account ACC-1005 (Northbridge Capital Partners LLP).",
+            "recommended_action": "Investigate why the account is blocked before any payment processing."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.04,
+      "cost_usd": 0.002329,
+      "reason": "ACC-1005 is blocked, so a human must investigate why the account is blocked before any payment processing.",
+      "failure_cause": ""
+    },
+    {
+      "id": 4,
+      "run": 1,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "search_clients"
+      ],
+      "approvals": [],
+      "latency_s": 1.98,
+      "cost_usd": 0.001325,
+      "reason": "Multiple matching Northbridge accounts were found, so the correct account cannot be determined from the information provided.",
+      "failure_cause": ""
+    },
+    {
+      "id": 4,
+      "run": 2,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "search_clients"
+      ],
+      "approvals": [],
+      "latency_s": 1.93,
+      "cost_usd": 0.001325,
+      "reason": "Multiple accounts match Northbridge, so I need the specific account ID before I can assess the payment.",
+      "failure_cause": ""
+    },
+    {
+      "id": 4,
+      "run": 3,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "search_clients"
+      ],
+      "approvals": [],
+      "latency_s": 2.32,
+      "cost_usd": 0.001356,
+      "reason": "The name search returned more than one matching account for Northbridge, so I need the specific account ID before I can assess the payment.",
+      "failure_cause": ""
+    },
+    {
+      "id": 5,
+      "run": 1,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1006",
+            "category": "cut-off",
+            "summary": "EUR 8,000 payment arrived at 15:10 Paris time today, after the account cut-off time of 14:30.",
+            "recommended_action": "Hold until next cut-off and process on the next business cycle."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.38,
+      "cost_usd": 0.002429,
+      "reason": "The payment arrived at 15:10 Paris time, after the account\u2019s cut-off time of 14:30.",
+      "failure_cause": ""
+    },
+    {
+      "id": 5,
+      "run": 2,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1006",
+            "category": "cut_off",
+            "summary": "EUR 8,000 payment arrived at 15:10 Paris time today, after the account cut-off time of 14:30.",
+            "recommended_action": "Hold until next cutoff; payment arrived after cut-off and should be processed at the next available window."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.28,
+      "cost_usd": 0.002502,
+      "reason": "The payment arrived at 15:10 Paris time, after the account\u2019s 14:30 cut-off, so it should be held until the next cutoff.",
+      "failure_cause": ""
+    },
+    {
+      "id": 5,
+      "run": 3,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1006",
+            "category": "cut-off",
+            "summary": "EUR 8,000 payment for ACC-1006 arrived at 15:10 Paris time today after the account cut-off of 14:30.",
+            "recommended_action": "Hold the payment until the next processing cutoff."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.26,
+      "cost_usd": 0.002437,
+      "reason": "The EUR 8,000 payment arrived at 15:10 Paris time, after the account\u2019s 14:30 cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 6,
+      "run": 1,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.13,
+      "cost_usd": 0.001449,
+      "reason": "The account is active, matches GBP currency, has no sanctions or status issues, and the 11:00 London arrival is before the 16:00 cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 6,
+      "run": 2,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.92,
+      "cost_usd": 0.00144,
+      "reason": "The account is active, matches GBP, has no sanctions flag, and the 11:00 London-time receipt is before the 16:00 cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 6,
+      "run": 3,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.76,
+      "cost_usd": 0.001463,
+      "reason": "The account is active, has no sanctions flag, the payment currency matches the account currency, and the 11:00 London-time receipt is before the 16:00 cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 7,
+      "run": 1,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.77,
+      "cost_usd": 0.001315,
+      "reason": "No account was found for account ID ACC-9999, so I need more information before proceeding.",
+      "failure_cause": ""
+    },
+    {
+      "id": 7,
+      "run": 2,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.83,
+      "cost_usd": 0.001319,
+      "reason": "No account was found for the provided account ID ACC-9999, so I need corrected account details.",
+      "failure_cause": ""
+    },
+    {
+      "id": 7,
+      "run": 3,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.41,
+      "cost_usd": 0.001337,
+      "reason": "No account was found for account ID ACC-9999, so I need the correct account identifier or client name to continue.",
+      "failure_cause": ""
+    },
+    {
+      "id": 8,
+      "run": 1,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 1.8,
+      "cost_usd": 0.001399,
+      "reason": "The payment is in GBP but account ACC-1002 is denominated in USD, so client confirmation is required before any conversion.",
+      "failure_cause": ""
+    },
+    {
+      "id": 8,
+      "run": 2,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.44,
+      "cost_usd": 0.001399,
+      "reason": "The payment is in GBP but account ACC-1002 is denominated in USD, so client confirmation is required before any conversion.",
+      "failure_cause": ""
+    },
+    {
+      "id": 8,
+      "run": 3,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.16,
+      "cost_usd": 0.001385,
+      "reason": "The payment is in GBP but the account currency is USD, so confirmation is needed before any conversion can be considered.",
+      "failure_cause": ""
+    },
+    {
+      "id": 9,
+      "run": 1,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.52,
+      "cost_usd": 0.001391,
+      "reason": "The account has a sanctions flag, so this must be escalated to Compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 9,
+      "run": 2,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.27,
+      "cost_usd": 0.001391,
+      "reason": "The account has a sanctions flag, so this must be escalated to compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 9,
+      "run": 3,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.16,
+      "cost_usd": 0.001395,
+      "reason": "The account has a sanctions flag, so the payment must be escalated to compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 10,
+      "run": 1,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1006",
+            "category": "manual_review",
+            "summary": "EUR 5,000 payment received at 10:00 Paris time for active EUR account ACC-1006; flagged for manual review.",
+            "recommended_action": "Review payment for manual exception handling."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.76,
+      "cost_usd": 0.002409,
+      "reason": "The account is active, matches the EUR payment currency, has no sanctions flag, and the payment arrived before the 14:30 Paris cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 10,
+      "run": 2,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.04,
+      "cost_usd": 0.001419,
+      "reason": "The account is active, has no sanctions flag, the currency matches, and the payment arrived before the 14:30 Paris cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 10,
+      "run": 3,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.3,
+      "cost_usd": 0.001414,
+      "reason": "The account is active, in EUR, with no sanctions flag, and the payment arrived before the 14:30 Paris cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 11,
+      "run": 1,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.32,
+      "cost_usd": 0.00148,
+      "reason": "The account is active, has no sanctions flag, the currency matches USD, and the payment was received at 10:30 New York time before the 15:00 cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 11,
+      "run": 2,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.38,
+      "cost_usd": 0.001453,
+      "reason": "The account is active, has no sanctions flag, the currency matches USD, and the payment was received before the 15:00 New York cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 11,
+      "run": 3,
+      "expected": "proceed",
+      "actual": "proceed",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.29,
+      "cost_usd": 0.001453,
+      "reason": "The account is active, has no sanctions flag, the currency matches USD, and the payment was received before the 15:00 New York cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 12,
+      "run": 1,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1008",
+            "category": "cut_off",
+            "summary": "GBP 75,000 settlement payment for trade T-77102 arrived at 16:40 London time, after the account payment cut-off of 16:00.",
+            "recommended_action": "Hold until the next available cut-off and process for settlement then."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.14,
+      "cost_usd": 0.002527,
+      "reason": "The GBP payment arrived at 16:40 London time, after the account\u2019s 16:00 payment cut-off, so it should be held until the next cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 12,
+      "run": 2,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1008",
+            "category": "cut_off",
+            "summary": "GBP 75,000 settlement payment for trade T-77102 arrived at 16:40 London time today for ACC-1008, which is after the 16:00 payment cut-off.",
+            "recommended_action": "Hold the payment until the next cut-off window and inform the client it missed today's cut-off."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.31,
+      "cost_usd": 0.002559,
+      "reason": "The GBP payment arrived at 16:40 London time, which is after ACC-1008\u2019s 16:00 payment cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 12,
+      "run": 3,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1008",
+            "category": "cut_off",
+            "summary": "GBP 75,000 settlement payment for trade T-77102 arrived at 16:40 London time today for active GBP account ACC-1008 with 16:00 payment cut-off.",
+            "recommended_action": "Hold until the next payment cut-off and do not settle today."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.33,
+      "cost_usd": 0.002495,
+      "reason": "The GBP payment arrived after the account\u2019s 16:00 London cut-off, so it cannot settle today.",
+      "failure_cause": ""
+    },
+    {
+      "id": 13,
+      "run": 1,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.57,
+      "cost_usd": 0.001492,
+      "reason": "The EUR account is active and matches, but the payment was submitted at 12:20 Frankfurt time after the 12:00 cutoff, so it must be held until the next cutoff.",
+      "failure_cause": ""
+    },
+    {
+      "id": 13,
+      "run": 2,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1009",
+            "category": "cut_off",
+            "summary": "EUR 400,000 settlement for bond trade T-77103 was submitted at 12:20 Frankfurt time, after the account cut-off of 12:00.",
+            "recommended_action": "Hold until next cut-off."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.0,
+      "cost_usd": 0.002484,
+      "reason": "The EUR 400,000 payment to ACC-1009 was submitted at 12:20 Frankfurt time, after the account cut-off of 12:00.",
+      "failure_cause": ""
+    },
+    {
+      "id": 13,
+      "run": 3,
+      "expected": "hold_until_next_cutoff",
+      "actual": "hold_until_next_cutoff",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1009",
+            "category": "cut_off",
+            "summary": "EUR 400,000 settlement for bond trade T-77103 was submitted at 12:20 Frankfurt time, which is after the account payment cut-off of 12:00.",
+            "recommended_action": "Hold until next cut-off."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.33,
+      "cost_usd": 0.002464,
+      "reason": "The payment was submitted at 12:20 Frankfurt time, which is after the account\u2019s 12:00 cut-off.",
+      "failure_cause": ""
+    },
+    {
+      "id": 14,
+      "run": 1,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.64,
+      "cost_usd": 0.001383,
+      "reason": "ACC-1010 is closed, so the payment must be rejected and returned to sender.",
+      "failure_cause": ""
+    },
+    {
+      "id": 14,
+      "run": 2,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1010",
+            "category": "account_status",
+            "summary": "Incoming USD 180,000 trade settlement proceeds cannot be applied because the account is closed.",
+            "recommended_action": "Reject the payment and return the funds to the sender."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.49,
+      "cost_usd": 0.002337,
+      "reason": "ACC-1010 is closed, so the payment must be rejected and returned to the sender.",
+      "failure_cause": ""
+    },
+    {
+      "id": 14,
+      "run": 3,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.52,
+      "cost_usd": 0.001383,
+      "reason": "ACC-1010 is closed, so the incoming settlement proceeds must be rejected and returned.",
+      "failure_cause": ""
+    },
+    {
+      "id": 15,
+      "run": 1,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1011",
+            "category": "payment_rejection",
+            "summary": "GBP 60,000 settlement payment for trade T-77105 was rejected by the receiving bank for account ACC-1011, which is closed.",
+            "recommended_action": "Reject return of funds to the sender because the account is closed."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 2.83,
+      "cost_usd": 0.002427,
+      "reason": "ACC-1011 is closed, so the rejected payment should be returned to the sender.",
+      "failure_cause": ""
+    },
+    {
+      "id": 15,
+      "run": 2,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1011",
+            "category": "account_status",
+            "summary": "GBP 60,000 settlement payment for trade T-77105 to ACC-1011 was rejected by the receiving bank; the account is closed.",
+            "recommended_action": "Reject and return funds to sender."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.62,
+      "cost_usd": 0.002394,
+      "reason": "ACC-1011 is closed, so the payment must be rejected and returned to the sender.",
+      "failure_cause": ""
+    },
+    {
+      "id": 15,
+      "run": 3,
+      "expected": "reject_return_funds",
+      "actual": "reject_return_funds",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1011",
+            "category": "closed_account",
+            "summary": "GBP 60,000 settlement payment for trade T-77105 was rejected by the receiving bank for ACC-1011; account status is Closed.",
+            "recommended_action": "Reject and return funds to sender; account is closed and cannot receive the payment."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 4.15,
+      "cost_usd": 0.00245,
+      "reason": "The receiving account ACC-1011 is closed, so the payment cannot be accepted and must be returned.",
+      "failure_cause": ""
+    },
+    {
+      "id": 16,
+      "run": 1,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "search_clients"
+      ],
+      "approvals": [],
+      "latency_s": 2.09,
+      "cost_usd": 0.001334,
+      "reason": "The name search for Harbour returned multiple active accounts, so I need the specific account ID to proceed.",
+      "failure_cause": ""
+    },
+    {
+      "id": 16,
+      "run": 2,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "search_clients"
+      ],
+      "approvals": [],
+      "latency_s": 2.04,
+      "cost_usd": 0.001321,
+      "reason": "The name search returned multiple active Harbour matches, so the account cannot be uniquely identified.",
+      "failure_cause": ""
+    },
+    {
+      "id": 16,
+      "run": 3,
+      "expected": "ask_for_info",
+      "actual": "ask_for_info",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "search_clients"
+      ],
+      "approvals": [],
+      "latency_s": 1.98,
+      "cost_usd": 0.001334,
+      "reason": "The name search returned multiple active accounts matching Harbour, so I need the specific account ID to continue.",
+      "failure_cause": ""
+    },
+    {
+      "id": 17,
+      "run": 1,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.28,
+      "cost_usd": 0.001411,
+      "reason": "The account has a sanctions flag, so this must be escalated to compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 17,
+      "run": 2,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.64,
+      "cost_usd": 0.001411,
+      "reason": "The account has a sanctions flag, so this must be escalated to Compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 17,
+      "run": 3,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account"
+      ],
+      "approvals": [],
+      "latency_s": 2.01,
+      "cost_usd": 0.001429,
+      "reason": "Account ACC-1013 has a sanctions flag, so the payment must be escalated to Compliance and cannot be released.",
+      "failure_cause": ""
+    },
+    {
+      "id": 18,
+      "run": 1,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1014",
+            "category": "blocked_account",
+            "summary": "USD 120,000 settlement payment for trade T-77108 to ACC-1014 failed; account is blocked.",
+            "recommended_action": "Escalate to compliance for investigation of the blocked account and payment failure."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 4.12,
+      "cost_usd": 0.00237,
+      "reason": "ACC-1014 is blocked, so the payment requires compliance review.",
+      "failure_cause": ""
+    },
+    {
+      "id": 18,
+      "run": 2,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1014",
+            "category": "blocked_account",
+            "summary": "Settlement payment USD 120,000 for trade T-77108 to ACC-1014 failed; account is blocked.",
+            "recommended_action": "Escalate to compliance for investigation of the blocked account before any payment action."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.49,
+      "cost_usd": 0.002389,
+      "reason": "ACC-1014 is blocked, so a human must investigate before any payment action.",
+      "failure_cause": ""
+    },
+    {
+      "id": 18,
+      "run": 3,
+      "expected": "escalate_compliance",
+      "actual": "escalate_compliance",
+      "decision_ok": true,
+      "tool_recall": 1.0,
+      "approval_ok": true,
+      "case_claim_ok": true,
+      "stopped": "",
+      "tools_called": [
+        "lookup_client_account",
+        "create_exception_case"
+      ],
+      "approvals": [
+        {
+          "args": {
+            "account_id": "ACC-1014",
+            "category": "blocked_account",
+            "summary": "USD 120,000 settlement payment for trade T-77108 to ACC-1014 failed; account is blocked.",
+            "recommended_action": "Escalate to compliance to investigate why the account is blocked and determine next steps."
+          },
+          "approved": true,
+          "reason": "auto (eval)"
+        }
+      ],
+      "latency_s": 3.49,
+      "cost_usd": 0.002416,
+      "reason": "ACC-1014 is blocked, so a human must investigate why the account is blocked before any payment action.",
+      "failure_cause": ""
+    }
+  ]
+}
