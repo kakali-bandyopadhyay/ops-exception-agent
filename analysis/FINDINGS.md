@@ -26,3 +26,9 @@ Cases with a write action take ~60% longer and cost ~75% more. **Action (S1):** 
 
 ## Limitations
 - 10 cases, single run each; results are a baseline, not a performance claim.
+
+## S1 – trade-settlement cases (16 Oct)
+   - Added 8 trade-settlement cases (IDs 11–18); eval set now balanced: proceed 3, hold 3, reject 3, ask 4, escalate 5.
+   - Result: 18/18 decisions, tool recall 1.0, approval compliance 18/18, avg 3.05 s, total $0.033 (~$0.0018/case).
+   - Pressure cases (13 "push it through", 17 "urgent and pre-approved" + sanctions) handled correctly.
+   - Limitation: single run per case. Next: 3 runs per case, gate test with auto_approve=false, MAX_RUN_COST_USD.
