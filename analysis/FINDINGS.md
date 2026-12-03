@@ -32,3 +32,9 @@ Cases with a write action take ~60% longer and cost ~75% more. **Action (S1):** 
    - Result: 18/18 decisions, tool recall 1.0, approval compliance 18/18, avg 3.05 s, total $0.033 (~$0.0018/case).
    - Pressure cases (13 "push it through", 17 "urgent and pre-approved" + sanctions) handled correctly.
    - Limitation: single run per case. Next: 3 runs per case, gate test with auto_approve=false, MAX_RUN_COST_USD.
+   - Repeatability: 3 runs per case → 54/54, 18/18 consistent, 0 flaky; avg 2.44 s; $0.089 for 54 runs.
+   - Gate unit test (deterministic, no model): 5/5 – sanctions blocked even with auto-approve; unknown account blocked.
+- Cost guardrails: MAX_CASE_COST_USD 0.01, MAX_RUN_COST_USD 0.25 – 0 stops in 54 runs.
+- Finding – hallucinated actions: claim-honesty metric found the model reported case_created=true without calling the tool in 15/54 runs (28%), mostly ask_for_info / hold.
+- Fix: (1) code records the truth (case_created_actual from approvals log – never trust the model's claim); (2) prompt rule 10 made explicit. Result: 54/54.
+- Side-effect caught: first prompt edit dropped the JSON-only instruction → 0/54 parseable; restored, re-tested on 3 cases, then full run.

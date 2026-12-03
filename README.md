@@ -95,6 +95,15 @@ flowchart LR
 
 ## How to run
 
+### Setup
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m pytest -W error -q
+```
+
 ```powershell
 python agent\agent.py "Payment to ACC-1003 was rejected. Why?"   # one case, interactive approval
 python eval\run_eval.py                                            # all 10 eval cases
