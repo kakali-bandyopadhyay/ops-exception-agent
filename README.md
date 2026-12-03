@@ -4,6 +4,8 @@ A personal project: an AI agent that investigates **payment exceptions** the way
 
 Synthetic data only. Not client work.
 
+Swap fixings use a simplified term-style rate known on each reset date; the model does not simulate SOFR compounding in arrears.
+
 ## Architecture (S0)
 
 ### 1. System architecture

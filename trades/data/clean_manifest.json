@@ -1,0 +1,16 @@
+{
+  "blocks.csv": "370181725f47f5c141198b78c2003b07d1d6b3acba810468db8d20c6efa9b1d3",
+  "broker_records.csv": "b7ed44eb71ed90d0fa9e1dfa966f5504a9038fdeab1731e87b1a0d5156ca8602",
+  "ca_bookings.csv": "b6a0e4417c3368673659c9bd2bb080ed0169bd3fe61d1a0fff537287bcc666a9",
+  "confirmations.csv": "c4c756f88c7878e5e060ef3e7dfbdd20ca6e77e0eabbd643266a58a41d4fb186",
+  "corporate_actions.csv": "15a209a78ff494827a59f6adbcfb0184785ebde2ad6db59acdc6616bbf5551a1",
+  "counterparties.csv": "24ae3082c168db886df52fad31b32d69bc6bd883efd82b56ef2140e4b63b0817",
+  "fixings.csv": "fae733381d2c74e730e4ecbbeb5dfa2f95826fe41a656df4209b4217c011dacd",
+  "instruments.csv": "673f9e9105dd75d1a102548345d1a6aacfa1fc97c36042f8c59aa9f3a059b507",
+  "market_moves.csv": "3d9ea8bdb1a0ea131bd4d0875e47df83b46a8ef3cd0a5ed42a92bb6a1a928b9d",
+  "opening_positions.csv": "bbe08bfcc317a7137e4a6bd2e41dd459ac6057b436a5a861bff2deaf1b30edea",
+  "pnl_reported.csv": "51bd566bb08a146cfba9a9119988df8fd462867578d7522c802939f0159a0fc3",
+  "sensitivities.csv": "572a92184dc88e01c3266593b83ca0e1ca7da0789dd21ae4c1a7a1c1367119f5",
+  "ssi_golden.csv": "44ec74bd9d1faf13c3fc8953147b9d79a9fd64fc93387ab291c92355480802b4",
+  "trades_internal.csv": "2fe9f859e4f075b71c0035d28cda282750b8c593682e5087c2d7855f939ae52c"
+}
