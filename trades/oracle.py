@@ -57,7 +57,10 @@ def _write_csv(path: Path, columns: tuple[str, ...], rows: list[dict]) -> None:
     with path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({
+            column: format(value, ".10g") if isinstance(value, float) else value
+            for column, value in row.items()
+        } for row in rows)
 
 
 def write_pnl_reported(data_dir: Path | str) -> None:

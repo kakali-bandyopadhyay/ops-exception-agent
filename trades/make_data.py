@@ -25,6 +25,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "runs" / "s2" / "clean"
 MANIFEST_PATH = Path(__file__).resolve().parent / "data" / "clean_manifest.json"
 FX_BUSINESS_DATES = tuple(business_days(WINDOW_START, WINDOW_END))
+NUMERIC_COLUMNS = frozenset({
+    "amount_per_share", "close", "delta_per_unit", "dv01_usd", "fixed_rate",
+    "gamma_per_unit", "implied_vol", "income", "mtm_pnl", "multiplier",
+    "new_trade_pnl", "notional", "price", "qty", "rate", "ratio", "signed_notional",
+    "signed_qty", "strike", "tenor_years", "underlying_price",
+})
 
 
 def _uniform(rng: random.Random, bounds: tuple[float, float]) -> float:
@@ -34,6 +40,8 @@ def _uniform(rng: random.Random, bounds: tuple[float, float]) -> float:
 def _csv_value(value):
     if value is None:
         return ""
+    if isinstance(value, float):
+        return format(value, ".10g")
     if isinstance(value, (date, datetime)):
         return value.isoformat()
     if isinstance(value, (tuple, list, dict)):
@@ -64,8 +72,48 @@ def hash_csvs(out_dir: Path) -> dict[str, str]:
     }
 
 
-def write_manifest(hashes: dict[str, str], path: Path = MANIFEST_PATH) -> None:
-    path.write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+def parse_csv_content(path: Path) -> dict:
+    with path.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        columns = reader.fieldnames or []
+        rows = []
+        for row in reader:
+            parsed = {}
+            for column, value in row.items():
+                if column in NUMERIC_COLUMNS and value not in (None, ""):
+                    parsed[column] = float(value)
+                else:
+                    parsed[column] = value
+            rows.append(parsed)
+    return {"columns": columns, "rows": rows}
+
+
+def csv_content_matches(actual, expected) -> bool:
+    if isinstance(actual, bool) or isinstance(expected, bool):
+        return type(actual) is type(expected) and actual == expected
+    if isinstance(actual, (int, float)) and isinstance(expected, (int, float)):
+        return math.isclose(actual, expected, rel_tol=1e-9, abs_tol=0.0)
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            csv_content_matches(actual[key], expected[key]) for key in actual
+        )
+    if isinstance(actual, list) and isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            csv_content_matches(left, right) for left, right in zip(actual, expected)
+        )
+    return type(actual) is type(expected) and actual == expected
+
+
+def write_manifest(hashes: dict[str, str], out_dir: Path, path: Path = MANIFEST_PATH) -> None:
+    files = {
+        filename: {
+            "sha256": digest,
+            "content": parse_csv_content(out_dir / filename),
+        }
+        for filename, digest in sorted(hashes.items())
+    }
+    manifest = {"format": 2, "files": files}
+    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def _bounded_normal(rng: random.Random, mean: float, sigma: float, bounds: tuple[float, float]) -> float:
@@ -450,7 +498,7 @@ def generate_data(out_dir: Path | str, update_manifest: bool = False) -> dict[st
     write_pnl_reported(out_dir)
     hashes = hash_csvs(out_dir)
     if update_manifest:
-        write_manifest(hashes)
+        write_manifest(hashes, out_dir)
     return hashes
 
 

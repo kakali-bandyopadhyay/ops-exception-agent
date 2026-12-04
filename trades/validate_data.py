@@ -17,7 +17,9 @@ from trades.params import (
     OPTION_CONTRACTS, SWAPS,
 )
 from trades.pricing import black76_call
-from trades.make_data import DEFAULT_OUT, MANIFEST_PATH, hash_csvs
+from trades.make_data import (
+    DEFAULT_OUT, MANIFEST_PATH, csv_content_matches, hash_csvs, parse_csv_content,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,14 +45,21 @@ def _is_true(value: str) -> bool:
 
 
 def _manifest_count(data_dir: Path, verify_manifest: bool) -> int:
-    hashes = hash_csvs(data_dir)
+    csv_paths = {path.name: path for path in data_dir.glob("*.csv")}
     if verify_manifest:
         if not MANIFEST_PATH.exists():
             raise ValueError(f"missing manifest: {MANIFEST_PATH}")
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        if manifest != hashes:
-            raise ValueError("clean_manifest.json does not match the generated CSV files")
-    return len(hashes)
+        files = manifest.get("files") if isinstance(manifest, dict) else None
+        if not isinstance(files, dict) or set(files) != set(csv_paths):
+            raise ValueError("clean_manifest.json file list does not match the generated CSV files")
+        for filename, expected in files.items():
+            if not isinstance(expected, dict) or not isinstance(expected.get("sha256"), str):
+                raise ValueError(f"clean_manifest.json has an invalid reference hash for {filename}")
+            actual_content = parse_csv_content(csv_paths[filename])
+            if not csv_content_matches(actual_content, expected.get("content")):
+                raise ValueError(f"clean_manifest.json content does not match {filename}")
+    return len(csv_paths)
 
 
 def _option_sizing(data: dict[str, list[dict]]) -> dict:

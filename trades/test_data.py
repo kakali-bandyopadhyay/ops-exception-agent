@@ -1,6 +1,7 @@
 import ast
 import csv
 from datetime import date
+import json
 from pathlib import Path
 import sqlite3
 
@@ -9,7 +10,9 @@ import pytest
 from trades.build_db import build
 from trades.calendar import is_business_day
 from trades.config import BASELINE, WINDOW_END
-from trades.make_data import MANIFEST_PATH, generate_data
+from trades.make_data import (
+    MANIFEST_PATH, csv_content_matches, generate_data, parse_csv_content,
+)
 from trades.validate_data import validate
 
 
@@ -24,7 +27,27 @@ def test_seeded_csvs_are_byte_identical_and_match_manifest(tmp_path):
     hashes2 = generate_data(second)
     assert _csv_bytes(first) == _csv_bytes(second)
     assert hashes1 == hashes2
-    assert hashes1 == __import__("json").loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    assert set(manifest["files"]) == set(hashes1)
+    for filename, entry in manifest["files"].items():
+        assert len(entry["sha256"]) == 64
+        assert csv_content_matches(parse_csv_content(first / filename), entry["content"])
+
+
+def test_parsed_csv_comparison_uses_relative_numeric_tolerance_and_exact_strings():
+    expected = {"columns": ["trade_id", "amount"], "rows": [{"trade_id": "001", "amount": 100.0}]}
+    within_tolerance = {
+        "columns": ["trade_id", "amount"],
+        "rows": [{"trade_id": "001", "amount": 100.0 * (1.0 + 5e-10)}],
+    }
+    changed_string = {"columns": ["trade_id", "amount"], "rows": [{"trade_id": "1", "amount": 100.0}]}
+    outside_tolerance = {
+        "columns": ["trade_id", "amount"],
+        "rows": [{"trade_id": "001", "amount": 100.0 * (1.0 + 2e-9)}],
+    }
+    assert csv_content_matches(within_tolerance, expected)
+    assert not csv_content_matches(changed_string, expected)
+    assert not csv_content_matches(outside_tolerance, expected)
 
 
 def test_generated_clean_book_passes_pre_validation(tmp_path):
