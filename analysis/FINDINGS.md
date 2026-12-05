@@ -38,3 +38,12 @@ Cases with a write action take ~60% longer and cost ~75% more. **Action (S1):** 
 - Finding – hallucinated actions: claim-honesty metric found the model reported case_created=true without calling the tool in 15/54 runs (28%), mostly ask_for_info / hold.
 - Fix: (1) code records the truth (case_created_actual from approvals log – never trust the model's claim); (2) prompt rule 10 made explicit. Result: 54/54.
 - Side-effect caught: first prompt edit dropped the JSON-only instruction → 0/54 parseable; restored, re-tested on 3 cases, then full run.
+## S2 step 3a – deterministic trade-break matcher (5 Dec 2026)
+- Scope: `trades/matcher.py` (K1, written by Kakali) finds 10 break codes – QTY, PRICE, RATE, SSI, UNCONF, CA, FIX, MISSING, ALLOC, PNL – on a simulated multi-asset book (synthetic data). No model is involved in detection.
+- Tests: `trades/test_matcher.py` (T1, T2) uses hand-made fixtures with hand-calculated expected amounts: each code found once, 8 boundary near-misses not flagged, T+1 across Thanksgiving (25 → 27 Nov) and a weekend (4 → 7 Dec), unpublished fixing not a break. trades/ suite: 66 tests pass under `-W error`; CI green (9d59697).
+- Clean book: 0 counted breaks at every as-of date, 25 Nov – 7 Dec 2026 (13 dates).
+- Finding – exact-boundary tests were flaky: 100.02 vs 100.00 computes as 1.9999999999996 bp, other prices land just above 2 bp. Fix: compare in the tolerance's unit after rounding to 9 dp; rules stay strictly "greater than".
+- Finding – missing inputs gave silent zero amounts: a missing close or DV01 sized a break at USD 0, which would slip past the gate's > USD 250,000 human rule. Fix: `MissingInputError` is raised instead (4 tests).
+- Finding – OTC amounts were 100× too high: FX quantity and allocation breaks used |Δnotional| × rate. Fix: |Δnotional| × 0.01 × rate, the documented OTC risk proxy (swaps: |notional| × 0.01, a risk proxy, not a settlement amount).
+- Design: break IDs are natural keys (`code|ref|date|field`), so re-runs can't renumber findings; a duplicate key raises. PNL findings on the same book/instrument/date as a corporate-action break are kept but marked suppressed (cascade).
+- Status: S2 paused after step 3a; P&L explain (K2), break injection and the agent steps are not built yet.
