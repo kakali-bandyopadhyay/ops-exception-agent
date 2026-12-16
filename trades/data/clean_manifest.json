@@ -619,7 +619,7 @@
             "block_id": "B-0068",
             "cpty_id": "CP-03",
             "instrument_id": "SWP-A",
-            "price": 0.03447582143,
+            "price": 0.0344,
             "qty": 75000000.0,
             "side": "buy",
             "trade_date": "2026-11-25"
@@ -628,7 +628,7 @@
             "block_id": "B-0069",
             "cpty_id": "CP-04",
             "instrument_id": "SWP-B",
-            "price": 0.0336460769,
+            "price": 0.0336,
             "qty": 40000000.0,
             "side": "buy",
             "trade_date": "2026-11-25"
@@ -637,14 +637,14 @@
             "block_id": "B-0070",
             "cpty_id": "CP-03",
             "instrument_id": "SWP-C",
-            "price": 0.03918285701,
+            "price": 0.0391,
             "qty": 60000000.0,
             "side": "buy",
             "trade_date": "2026-11-25"
           }
         ]
       },
-      "sha256": "aa072d4cf79bba5661ba6077b39fd86aefc53340c5398e8e6529af9a9c3328ab"
+      "sha256": "859c09b0b9b33585efa1b51321aaf394a965c8ed3097853cfd38be3e5c5ee142"
     },
     "broker_records.csv": {
       "content": {
@@ -3625,9 +3625,9 @@
             "cpty_id": "CP-03",
             "instrument_id": "SWP-A",
             "notional": 75000000.0,
-            "price": 0.03447582143,
+            "price": 0.0344,
             "qty": 0.0,
-            "rate": 0.03447582143,
+            "rate": 0.0344,
             "side": "buy",
             "ssi_account": "4306822032",
             "ssi_bic": "CALDXX00",
@@ -3640,9 +3640,9 @@
             "cpty_id": "CP-04",
             "instrument_id": "SWP-B",
             "notional": 40000000.0,
-            "price": 0.0336460769,
+            "price": 0.0336,
             "qty": 0.0,
-            "rate": 0.0336460769,
+            "rate": 0.0336,
             "side": "buy",
             "ssi_account": "2598003724",
             "ssi_bic": "VERIXX00",
@@ -3655,9 +3655,9 @@
             "cpty_id": "CP-03",
             "instrument_id": "SWP-C",
             "notional": 60000000.0,
-            "price": 0.03918285701,
+            "price": 0.0391,
             "qty": 0.0,
-            "rate": 0.03918285701,
+            "rate": 0.0391,
             "side": "buy",
             "ssi_account": "4306822032",
             "ssi_bic": "CALDXX00",
@@ -3666,7 +3666,7 @@
           }
         ]
       },
-      "sha256": "a8784ca7eb748a268a85766012f0f4f993ddf6fcf1e4373cc1cce8c4e9e4cf51"
+      "sha256": "ea68761075ab481930b5c1b3ca417b65c08ad9a28699d2b283d59325b41d8742"
     },
     "ca_bookings.csv": {
       "content": {
@@ -9639,9 +9639,9 @@
             "instrument_id": "SWP-A",
             "lifecycle_state": "confirmed",
             "notional": 75000000.0,
-            "price": 0.03447582143,
+            "price": 0.0344,
             "qty": 0.0,
-            "rate": 0.03447582143,
+            "rate": 0.0344,
             "settle_date": "",
             "side": "buy",
             "ssi_account": "4306822032",
@@ -9656,9 +9656,9 @@
             "instrument_id": "SWP-B",
             "lifecycle_state": "confirmed",
             "notional": 40000000.0,
-            "price": 0.0336460769,
+            "price": 0.0336,
             "qty": 0.0,
-            "rate": 0.0336460769,
+            "rate": 0.0336,
             "settle_date": "",
             "side": "buy",
             "ssi_account": "2598003724",
@@ -9673,9 +9673,9 @@
             "instrument_id": "SWP-C",
             "lifecycle_state": "confirmed",
             "notional": 60000000.0,
-            "price": 0.03918285701,
+            "price": 0.0391,
             "qty": 0.0,
-            "rate": 0.03918285701,
+            "rate": 0.0391,
             "settle_date": "",
             "side": "buy",
             "ssi_account": "4306822032",
@@ -9685,7 +9685,7 @@
           }
         ]
       },
-      "sha256": "7f629e4c3b571386349f2829d33ca0ac3b14e0224e73f601401fe55ae53d01ee"
+      "sha256": "dcb16eaad717e0188761e245b5cbd2cf2545dc0fb540d98bb4cc6b3d211d9285"
     }
   },
   "format": 2

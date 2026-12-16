@@ -339,8 +339,8 @@ def generate_data(out_dir: Path | str, update_manifest: bool = False) -> dict[st
             T = max(0, (OPTION["expiry"] - trade_date).days) / OPTION_DAY_COUNT
             execution = black76_call(F, OPTION["strike"], option_vol + signed_vol, T)
         elif trade_type is InstrumentType.IRS:
-            slip_bp = _uniform(rng, SLIPPAGE["swap_notional_bp"])
-            execution = unit_mark + (slip_bp if side == "buy" else -slip_bp) / 10_000.0
+            _ = _uniform(rng, SLIPPAGE["swap_notional_bp"])  # Preserve the seeded RNG stream.
+            execution = unit_mark
         else:
             execution = unit_mark
         if n_alloc == 1:

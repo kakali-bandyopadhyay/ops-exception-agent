@@ -222,6 +222,21 @@ def validate(data_dir: Path | str = DEFAULT_OUT, stage: str = "pre", verify_mani
         if broker and any(broker[field] != trade[field] for field in broker_fields):
             errors.append(f"broker record {broker['broker_ref']} differs from internal economics")
 
+    for table, columns in (
+        ("blocks", ("price",)),
+        ("trades_internal", ("price", "rate")),
+        ("broker_records", ("price", "rate")),
+    ):
+        for row in data[table]:
+            instrument = instruments.get(row["instrument_id"])
+            if instrument and instrument["type"] == "irs":
+                fixed_rate = _float(instrument["fixed_rate"])
+                for column in columns:
+                    if abs(_float(row[column]) - fixed_rate) > 1e-12:
+                        errors.append(
+                            f"{row['instrument_id']} {table}.{column} does not equal fixed_rate"
+                        )
+
     block_allocations = {}
     for trade in data["trades_internal"]:
         block_allocations.setdefault(trade["block_id"], []).append(trade)

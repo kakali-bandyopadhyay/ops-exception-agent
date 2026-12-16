@@ -62,6 +62,34 @@ def test_generated_clean_book_passes_pre_validation(tmp_path):
     assert metrics["max_theta_ratio"] <= 0.5
 
 
+def test_generated_clean_book_has_swap_rates_equal_to_contract_fixed_rates(tmp_path):
+    data_dir = tmp_path / "clean"
+    generate_data(data_dir)
+
+    errors, _ = validate(data_dir, stage="pre", verify_manifest=True)
+
+    assert not any("does not equal fixed_rate" in error for error in errors)
+
+
+def test_pre_validation_rejects_swap_trade_rate_different_from_fixed_rate(tmp_path):
+    data_dir = tmp_path / "clean"
+    generate_data(data_dir)
+    path = data_dir / "trades_internal.csv"
+    with path.open(newline="", encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+        fieldnames = rows[0].keys()
+    swap_trade = next(row for row in rows if row["instrument_id"] == "SWP-A")
+    swap_trade["rate"] = str(float(swap_trade["rate"]) + 0.0001)
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+    errors, _ = validate(data_dir, stage="pre", verify_manifest=False)
+
+    assert "SWP-A trades_internal.rate does not equal fixed_rate" in errors
+
+
 @pytest.mark.parametrize("table", ["market_moves", "sensitivities", "pnl_reported"])
 def test_pre_validation_rejects_dates_outside_usd_business_calendar(tmp_path, table):
     data_dir = tmp_path / "clean"
