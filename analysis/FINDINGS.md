@@ -47,3 +47,12 @@ Cases with a write action take ~60% longer and cost ~75% more. **Action (S1):** 
 - Finding – OTC amounts were 100× too high: FX quantity and allocation breaks used |Δnotional| × rate. Fix: |Δnotional| × 0.01 × rate, the documented OTC risk proxy (swaps: |notional| × 0.01, a risk proxy, not a settlement amount).
 - Design: break IDs are natural keys (`code|ref|date|field`), so re-runs can't renumber findings; a duplicate key raises. PNL findings on the same book/instrument/date as a corporate-action break are kept but marked suppressed (cascade).
 - Status: S2 paused after step 3a; P&L explain (K2), break injection and the agent steps are not built yet.
+## S2 step 3b – P&L explain (16 Dec 2026)
+- Scope: `trades/explain.py` (K2, written by Kakali) explains reported mark-to-market P&L from start-of-day positions and sensitivities: delta for equities, futures and FX forwards, DV01 for swaps, delta and gamma for the index option. It never prices anything; the reported P&L comes from a separate revaluation (`trades/oracle.py`) that doesn't import it. Simulated book, synthetic data.
+- Clean book: 91 rows, 0 flagged with delta + gamma; largest residual 0.374 × the threshold (sizing limit 0.50). Matcher with these rows: 0 counted breaks on 13 as-of dates. `validate_data --stage full` now runs both checks.
+- Finding – gamma removes a false break: on the −3.5% index day (3 Dec) the option's delta-only residual is USD 8,301.65 against a USD 5,000 threshold; with gamma it is USD −1,332.07.
+- Finding – a missing position was read as 0, so a row could predict 0 and pass unflagged. Fix: `MissingInputError`, as for missing closes and sensitivities.
+- Finding – a green suite wasn't enough: 15 deliberate bugs were injected into a copy of the code and 7 passed the first tests, including a sell counted as a buy. Fix: 6 more tests (`trades/test_explain_extra.py`); all 15 are now caught.
+- Design: a row is flagged only when |residual| is more than USD 0.005 above the threshold, because stored P&L is rounded to 10 significant digits.
+- Known limit: while a split stays unbooked, P&L breaks on every later day, not only the ex-date. The matcher suppresses only the ex-date today; this changes in step 3c.
+- Status: break injection (3c) and the agent steps are not built yet.
