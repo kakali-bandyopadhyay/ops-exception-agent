@@ -1,15 +1,18 @@
 """Structural validation for generated trade-book data."""
 import argparse
 import csv
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 import json
 import math
 from pathlib import Path
+import sqlite3
+import tempfile
 
 from trades.calendar import add_business_days, business_days, is_business_day, settle_date
 from trades.config import (
     BASELINE, BIG_MOVE_DAY, CLEAN_RESIDUAL_MAX_FRACTION, GATE_HUMAN_ABOVE_USD,
-    OPTION_DAY_COUNT, PNL_FLOOR_USD, PNL_PCT, SEED, WINDOW_END, WINDOW_START,
+    LAST_ASOF, OPTION_DAY_COUNT, PNL_FLOOR_USD, PNL_PCT, SEED, WINDOW_END,
+    WINDOW_START,
 )
 from trades.contract import InstrumentType, TABLES
 from trades.params import (
@@ -370,12 +373,49 @@ def validate(data_dir: Path | str = DEFAULT_OUT, stage: str = "pre", verify_mani
 
     if stage == "full" and not errors:
         try:
-            from trades import matcher  # noqa: F401
-            from trades import explain  # noqa: F401
-        except ImportError:
-            errors.append("PENDING K1/K2")
-        else:
-            errors.append("full stage requires the S3 matcher/explain validation adapter")
+            from trades.build_db import build
+            from trades.explain import explain_db
+            from trades.matcher import match
+
+            metrics["explain_rows"] = 0
+            metrics["max_residual_ratio"] = 0.0
+            metrics["counted_breaks"] = 0
+            with tempfile.TemporaryDirectory(prefix="oea-full-validation-") as temp_dir:
+                db_path = Path(temp_dir) / "trades.db"
+                build(data_dir, db_path, verify_manifest=verify_manifest)
+                db = sqlite3.connect(db_path)
+                try:
+                    rows = explain_db(db)
+                    metrics["explain_rows"] = len(rows)
+                    ratios = []
+                    for row in rows:
+                        ratio = abs(row.residual) / row.threshold if row.threshold else (
+                            0.0 if row.residual == 0 else math.inf
+                        )
+                        ratios.append(ratio)
+                        if abs(row.residual) > CLEAN_RESIDUAL_MAX_FRACTION * row.threshold:
+                            errors.append(
+                                "explain residual exceeds limit for "
+                                f"book {row.book}, instrument {row.instrument_id}, "
+                                f"date {row.date.isoformat()}: residual {row.residual:.2f} USD, "
+                                f"threshold {row.threshold:.2f} USD"
+                            )
+                    metrics["max_residual_ratio"] = max(ratios, default=0.0)
+
+                    asof = WINDOW_START
+                    while asof <= LAST_ASOF:
+                        findings = match(db, asof, rows)
+                        for finding in findings:
+                            if finding.suppressed_by is None:
+                                metrics["counted_breaks"] += 1
+                                errors.append(
+                                    f"counted break on {asof.isoformat()}: {finding.break_id}"
+                                )
+                        asof += timedelta(days=1)
+                finally:
+                    db.close()
+        except (ImportError, OSError, ValueError, sqlite3.Error) as exc:
+            errors.append(f"full validation could not run: {exc}")
     return errors, metrics
 
 
@@ -400,6 +440,13 @@ def main() -> None:
         f"max theta/threshold={metrics['max_theta_ratio']:.3f} on {metrics['max_theta_date']}"
     )
     print(f"Manifest hashes: {metrics['manifest_hashes']}")
+    if args.stage == "full":
+        print(
+            "Full validation: "
+            f"explain_rows={metrics['explain_rows']}, "
+            f"max_residual_ratio={metrics['max_residual_ratio']:.3f}, "
+            f"counted_breaks={metrics['counted_breaks']}"
+        )
 
 
 if __name__ == "__main__":

@@ -20,6 +20,11 @@ def _csv_bytes(directory: Path):
     return {path.name: path.read_bytes() for path in directory.glob("*.csv")}
 
 
+def _read_csv(path: Path) -> list[dict]:
+    with path.open(newline="", encoding="utf-8") as stream:
+        return list(csv.DictReader(stream))
+
+
 def test_seeded_csvs_are_byte_identical_and_match_manifest(tmp_path):
     first = tmp_path / "first"
     second = tmp_path / "second"
@@ -143,11 +148,41 @@ def test_fx_dates_skip_thanksgiving_and_27_nov_pnl_bridges_from_25_nov(tmp_path)
     assert float(fx_pnl["mtm_pnl"]) == pytest.approx(expected_mtm)
 
 
-def test_full_validation_stops_pending_matcher_and_explain(tmp_path):
+def test_generated_clean_book_passes_full_validation(tmp_path):
     data_dir = tmp_path / "clean"
     generate_data(data_dir)
-    errors, _ = validate(data_dir, stage="full", verify_manifest=True)
-    assert "PENDING K1/K2" in errors
+    errors, metrics = validate(data_dir, stage="full", verify_manifest=True)
+    assert errors == []
+    assert metrics["explain_rows"] == 91
+    assert metrics["max_residual_ratio"] == pytest.approx(0.374, abs=0.001)
+    assert metrics["counted_breaks"] == 0
+
+
+def test_full_validation_reports_a_large_equity_residual_by_instrument(tmp_path):
+    data_dir = tmp_path / "clean"
+    generate_data(data_dir)
+    instruments = {
+        row["instrument_id"]: row
+        for row in _read_csv(data_dir / "instruments.csv")
+    }
+    pnl_path = data_dir / "pnl_reported.csv"
+    pnl_rows = _read_csv(pnl_path)
+    fieldnames = pnl_rows[0].keys()
+    changed = next(
+        row for row in pnl_rows
+        if instruments[row["instrument_id"]]["type"] == "equity"
+    )
+    instrument_id = changed["instrument_id"]
+    changed["mtm_pnl"] = str(float(changed["mtm_pnl"]) + 1_000_000)
+    with pnl_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(pnl_rows)
+
+    errors, _ = validate(data_dir, stage="full", verify_manifest=False)
+
+    assert errors
+    assert any(instrument_id in error and "residual" in error for error in errors)
 
 
 def test_database_build_uses_contract_tables_and_integrity_check(tmp_path):

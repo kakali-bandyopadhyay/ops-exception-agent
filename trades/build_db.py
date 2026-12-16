@@ -39,10 +39,15 @@ def _typed(value: str, table: str, column: str):
     return float(value)
 
 
-def build(data_dir: Path | str = DEFAULT_OUT, db_path: Path | str = DEFAULT_DB) -> dict[str, int]:
+def build(
+    data_dir: Path | str = DEFAULT_OUT,
+    db_path: Path | str = DEFAULT_DB,
+    *,
+    verify_manifest: bool = True,
+) -> dict[str, int]:
     data_dir = Path(data_dir)
     db_path = Path(db_path)
-    errors, _ = validate(data_dir, stage="pre", verify_manifest=True)
+    errors, _ = validate(data_dir, stage="pre", verify_manifest=verify_manifest)
     if errors:
         raise ValueError("pre-validation failed: " + "; ".join(errors))
     db_path.parent.mkdir(parents=True, exist_ok=True)
