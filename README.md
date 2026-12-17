@@ -1,6 +1,6 @@
 # Ops Exception Agent
 
-A personal project: an AI agent that investigates **payment exceptions** the way a bank operations analyst would – it looks up the facts through tools, applies the operations rules, and never takes a write action without passing an approval gate.
+An AI agent that investigates **payment exceptions** the way a bank operations analyst would: it looks up the facts through tools, applies the operations rules, and takes no write action without passing an approval gate.
 
 Synthetic data only. Not client work.
 
