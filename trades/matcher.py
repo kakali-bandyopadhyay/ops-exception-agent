@@ -864,16 +864,44 @@ def _check_pnl(explain_rows: Iterable[ExplainRow], asof: date, findings: dict[st
 
 
 def _suppress_cascades(findings: dict[str, Break]) -> None:
-    """Mark PNL findings on a CA (book, instrument, date) as suppressed by that CA."""
-    ca_by_key = {
+    """Mark P&L cascades as suppressed by their CA break.
+
+    Same-date rule (any CA): a PNL finding on the same (book, instrument, date)
+    as a CA finding is suppressed by it, whether the CA is a split or a dividend.
+
+    Split window (split only): while a split is unbooked, a PNL finding on the
+    same (book, instrument) dated on or after the split's ex-date is suppressed
+    by that split's CA finding.  If several unbooked splits fit, the latest
+    ex-date on or before the PNL date wins.  Dividends open no window: they only
+    affect income, so a P&L break after a missed dividend is a real one.
+
+    Cost of the window: a second, unrelated P&L problem on that stock is hidden
+    while its split is open; it comes back as soon as the split is booked.
+    Suppressed P&L findings are still returned with ``suppressed_by`` set and
+    keep their raw residual.
+    """
+    ca_by_date = {
         (finding.book, finding.instrument_id, finding.date): finding.break_id
         for finding in findings.values()
         if finding.code is BreakCode.CA
     }
+    unbooked_splits: dict[tuple[str | None, str], list[Break]] = {}
+    for finding in findings.values():
+        if finding.code is BreakCode.CA and finding.field == "split_booking":
+            unbooked_splits.setdefault((finding.book, finding.instrument_id), []).append(finding)
     for break_id, finding in list(findings.items()):
         if finding.code is not BreakCode.PNL:
             continue
-        ca_break_id = ca_by_key.get((finding.book, finding.instrument_id, finding.date))
+        ca_break_id = ca_by_date.get((finding.book, finding.instrument_id, finding.date))
+        if ca_break_id is None:
+            candidates = [
+                split
+                for split in unbooked_splits.get((finding.book, finding.instrument_id), ())
+                if split.date <= finding.date
+            ]
+            if candidates:
+                latest = max(candidates, key=lambda split: (split.date, split.break_id))
+                ca_break_id = latest.break_id
         if ca_break_id is None:
             continue
         findings[break_id] = replace(finding, suppressed_by=ca_break_id)

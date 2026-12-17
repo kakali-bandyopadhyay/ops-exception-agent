@@ -635,6 +635,103 @@ def test_t1_12_missed_split_suppresses_the_pnl_cascade(tmp_path):
     assert [finding.break_id for finding in counted(result)] == [ca_id]
 
 
+def test_t1_13_unbooked_split_suppresses_pnl_from_ex_date_onwards(tmp_path):
+    tables = base()
+    set_booking(tables, "CA-SPLIT", 0)
+    dates = [
+        date(2026, 11, 30),
+        date(2026, 12, 1),
+        date(2026, 12, 2),
+        date(2026, 12, 3),
+        date(2026, 12, 4),
+    ]
+    rows = [explain_row(instrument_id="SPL", d=d) for d in dates]
+
+    result = findings(tmp_path, tables, asof=date(2026, 12, 4), explain_rows=rows)
+
+    by_id = {finding.break_id: finding for finding in result}
+    ca_id = "CA|BK-1/SPL|2026-12-01|split_booking"
+    pnl_ids = [f"PNL|BK-1/SPL|{d.isoformat()}|residual" for d in dates]
+    assert len(result) == 6
+    assert set(by_id) == {ca_id, *pnl_ids}
+    assert by_id[pnl_ids[0]].suppressed_by is None
+    for pnl_id in pnl_ids[1:]:
+        assert by_id[pnl_id].suppressed_by == ca_id
+    assert set(finding.break_id for finding in counted(result)) == {ca_id, pnl_ids[0]}
+    assert len(counted(result)) == 2
+
+
+def test_t1_14_booked_split_does_not_suppress_pnl(tmp_path):
+    tables = base()
+    set_booking(tables, "CA-SPLIT", 1)
+    row = explain_row(instrument_id="SPL", d=date(2026, 12, 2))
+
+    result = findings(tmp_path, tables, asof=date(2026, 12, 4), explain_rows=[row])
+
+    assert [finding.break_id for finding in result] == ["PNL|BK-1/SPL|2026-12-02|residual"]
+    assert result[0].suppressed_by is None
+    assert [finding.break_id for finding in counted(result)] == [result[0].break_id]
+
+
+def test_t1_15_dividend_does_not_open_a_split_window(tmp_path):
+    tables = base()
+    set_income(tables, "BK-1", "DIV", date(2026, 12, 4), 0.0)
+    dates = [date(2026, 12, 3), date(2026, 12, 4), date(2026, 12, 7)]
+    rows = [explain_row(instrument_id="DIV", d=d) for d in dates]
+
+    result = findings(tmp_path, tables, asof=date(2026, 12, 7), explain_rows=rows)
+
+    by_id = {finding.break_id: finding for finding in result}
+    ca_id = "CA|BK-1/DIV|2026-12-04|income"
+    pnl_ids = [f"PNL|BK-1/DIV|{d.isoformat()}|residual" for d in dates]
+    assert set(by_id) == {ca_id, *pnl_ids}
+    assert by_id[pnl_ids[1]].suppressed_by == ca_id
+    assert by_id[pnl_ids[0]].suppressed_by is None
+    assert by_id[pnl_ids[2]].suppressed_by is None
+    assert set(finding.break_id for finding in counted(result)) == {
+        ca_id,
+        pnl_ids[0],
+        pnl_ids[2],
+    }
+
+
+def test_t1_16_split_window_is_per_book_and_instrument(tmp_path):
+    tables = base()
+    set_booking(tables, "CA-SPLIT", 0)
+    rows = [
+        explain_row(book="BK-1", instrument_id="EQ1", d=date(2026, 12, 2)),
+        explain_row(book="BK-2", instrument_id="SPL", d=date(2026, 12, 2)),
+    ]
+
+    result = findings(tmp_path, tables, asof=date(2026, 12, 4), explain_rows=rows)
+
+    ca_id = "CA|BK-1/SPL|2026-12-01|split_booking"
+    assert [finding.break_id for finding in counted(result)] == [
+        ca_id,
+        "PNL|BK-1/EQ1|2026-12-02|residual",
+        "PNL|BK-2/SPL|2026-12-02|residual",
+    ]
+    assert len(counted(result)) == len(result) == 3
+
+
+def test_t1_17_split_window_respects_asof(tmp_path):
+    tables = base()
+    set_booking(tables, "CA-SPLIT", 0)
+    rows = [
+        explain_row(instrument_id="SPL", d=date(2026, 12, 2)),
+        explain_row(instrument_id="SPL", d=date(2026, 12, 3)),
+    ]
+
+    result = findings(tmp_path, tables, asof=date(2026, 12, 2), explain_rows=rows)
+
+    by_id = {finding.break_id: finding for finding in result}
+    ca_id = "CA|BK-1/SPL|2026-12-01|split_booking"
+    pnl_id = "PNL|BK-1/SPL|2026-12-02|residual"
+    assert set(by_id) == {ca_id, pnl_id}
+    assert by_id[pnl_id].suppressed_by == ca_id
+    assert [finding.break_id for finding in counted(result)] == [ca_id]
+
+
 # --- T1: missing sizing inputs (a break never gets a silent 0.00) ------------
 
 
