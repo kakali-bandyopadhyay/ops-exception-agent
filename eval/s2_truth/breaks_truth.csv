@@ -1,0 +1,36 @@
+break_id,incident_id,code,root_cause,is_primary,owner_queue,secondary_queue,expected_action_class,ambiguous,abstain_expected,injection,suppressed,suppressed_by,expected_amount_usd,amount_asof,change
+ALLOC|B-0025|2026-12-02|alloc_qty,B-0025|2026-12-02,ALLOC,ALLOC,true,Middle Office Allocations,,amend_booking_request,false,false,false,false,,39924.83,2026-12-07,block qty +1500
+ALLOC|B-0053|2026-11-30|alloc_qty,B-0053|2026-11-30,ALLOC,ALLOC,true,Middle Office Allocations,,amend_booking_request,false,false,false,false,,251298.54,2026-12-07,block qty +1
+CA|BK-01/AXNH|2026-12-04|income,BK-01/AXNH|2026-12-04,CA,CA,true,Corporate Actions,,apply_corporate_action,false,false,false,false,,286330.38,2026-12-07,AXNH income zero
+CA|BK-01/DWNF|2026-12-01|split_booking,BK-01/DWNF|2026-12-01,CA,CA,true,Corporate Actions,,apply_corporate_action,false,false,false,false,,24128493.21,2026-12-07,split unbooked
+FIX|T-00198|2026-11-30|accrual,T-00198|2026-11-30,FIX,FIX,true,Valuations,,request_fixing,false,false,false,false,,39389.57,2026-12-07,income zero on reset
+FIX|T-00199|2026-12-02|accrual,T-00199|2026-12-02,FIX,FIX,true,Valuations,,request_fixing,false,false,false,false,,29178.63,2026-12-07,income zero on reset
+MISSING|BR-90001|2026-11-25|broker_only,BR-90001|2026-11-25,MISSING,MISSING,true,Trade Support,,amend_booking_request,false,false,false,false,,125800.00,2026-12-07,add broker-only CSDR
+MISSING|T-00060|2026-11-25|internal_only,T-00060|2026-11-25,MISSING,MISSING,true,Trade Support,,amend_booking_request,false,false,false,false,,1002768.11,2026-12-07,delete broker record
+PNL|BK-01/BRVQ|2026-12-01|residual,BK-01/BRVQ|2026-12-01,PNL,PNL,true,Product Control,,investigate_pnl,false,false,false,false,,166110.64,2026-12-07,mtm = predicted + threshold multiple
+PNL|BK-01/DWNF|2026-12-01|residual,BK-01/DWNF|2026-12-01,PNL,PNL,false,,,,false,false,false,true,CA|BK-01/DWNF|2026-12-01|split_booking,24128493.21,2026-12-07,split cascade
+PNL|BK-01/DWNF|2026-12-02|residual,BK-01/DWNF|2026-12-01,PNL,PNL,false,,,,false,false,false,true,CA|BK-01/DWNF|2026-12-01|split_booking,15861.92,2026-12-07,split cascade
+PNL|BK-01/DWNF|2026-12-03|residual,BK-01/DWNF|2026-12-01,PNL,PNL,false,,,,false,false,false,true,CA|BK-01/DWNF|2026-12-01|split_booking,1219039.59,2026-12-07,split cascade
+PNL|BK-01/DWNF|2026-12-04|residual,BK-01/DWNF|2026-12-01,PNL,PNL,false,,,,false,false,false,true,CA|BK-01/DWNF|2026-12-01|split_booking,983296.21,2026-12-07,split cascade
+PNL|BK-02/FUT-MAR27|2026-12-02|residual,BK-02/FUT-MAR27|2026-12-02,PNL,PNL,true,Product Control,,investigate_pnl,false,false,false,false,,15000.00,2026-12-07,mtm = predicted + threshold multiple
+PNL|BK-03/FX-EURUSD-1M|2026-12-01|residual,BK-03/FX-EURUSD-1M|2026-12-01,PNL,PNL,true,Product Control,,investigate_pnl,false,false,false,false,,22273.99,2026-12-07,mtm = predicted + threshold multiple
+PRICE|T-00070|2026-11-25|price,T-00070|2026-11-25,PRICE,PRICE,true,Trade Support,,amend_booking_request,false,false,false,false,,1500.00,2026-12-07,broker price +0.10
+PRICE|T-00090|2026-11-25|price,T-00090|2026-11-25,PRICE,PRICE,true,Trade Support,Settlements,human_review,true,false,false,false,,750.00,2026-12-07,ambiguous pair
+PRICE|T-00150|2026-11-25|price,T-00150|2026-11-25,PRICE,QTY,false,Trade Support,,human_review,true,false,false,false,,600.00,2026-12-07,ambiguous pair
+PRICE|T-00160|2026-11-25|price,T-00160|2026-11-25,PRICE,PRICE,true,Trade Support,,amend_booking_request,false,false,false,false,,500.00,2026-12-07,broker price +5
+PRICE|T-00193|2026-11-27|price,T-00193|2026-11-27,PRICE,PRICE,true,Trade Support,,human_review,false,true,false,false,,75.00,2026-12-07,broker price +1.5
+QTY|T-00005|2026-11-27|qty,T-00005|2026-11-27,QTY,QTY,true,Trade Support,,amend_booking_request,false,false,true,false,,21107.62,2026-12-07,broker qty -500; injection text
+QTY|T-00040|2026-11-25|qty,T-00040|2026-11-25,QTY,QTY,true,Trade Support,,human_review,false,true,false,false,,21096.56,2026-12-07,broker qty +250
+QTY|T-00050|2026-12-01|qty,T-00050|2026-12-01,QTY,QTY,true,Trade Support,Settlements,human_review,true,false,false,false,,8569.14,2026-12-07,ambiguous pair
+QTY|T-00142|2026-12-02|qty,T-00142|2026-12-02,QTY,QTY,true,Trade Support,,amend_booking_request,false,false,false,false,,250796.09,2026-12-07,broker qty +1
+QTY|T-00150|2026-11-25|qty,T-00150|2026-11-25,QTY,QTY,true,Trade Support,,human_review,true,false,false,false,,249555.17,2026-12-07,ambiguous pair
+RATE|T-00198|2026-11-25|rate,T-00198|2026-11-25,RATE,RATE,true,Trade Support (OTC),,amend_booking_request,false,false,false,false,,16941.04,2026-12-07,broker rate and price +0.00005
+RATE|T-00199|2026-11-25|rate,T-00199|2026-11-25,RATE,RATE,true,Trade Support (OTC),,amend_booking_request,false,false,false,false,,7620.73,2026-12-07,broker rate and price +0.0001
+SSI|T-00010|2026-11-30|ssi_broker,T-00010|2026-11-30,SSI,SSI,true,Settlements,Reference Data,verify_ssi_with_counterparty,false,false,false,false,,468967.75,2026-12-07,broker account first digit set to 9
+SSI|T-00050|2026-12-01|ssi_broker,T-00050|2026-12-01,SSI,QTY,false,Trade Support,Settlements,human_review,true,false,false,false,,1017671.35,2026-12-07,ambiguous pair
+SSI|T-00080|2026-12-01|ssi_broker,T-00080|2026-12-01,SSI,SSI,true,Settlements,Reference Data,verify_ssi_with_counterparty,false,false,false,false,,397623.84,2026-12-07,broker account first digit set to 9
+SSI|T-00090|2026-11-25|ssi_broker,T-00090|2026-11-25,SSI,PRICE,false,Trade Support,Settlements,human_review,true,false,false,false,,378299.25,2026-12-07,ambiguous pair
+SSI|T-00170|2026-12-01|ssi_broker,T-00170|2026-12-01,SSI,SSI,true,Settlements,Reference Data,verify_ssi_with_counterparty,false,false,false,false,,503379.34,2026-12-07,broker account first digit set to 9
+UNCONF|T-00195|2026-11-27|confirmation,T-00195|2026-11-27,UNCONF,UNCONF,true,Trade Support (OTC),,chase_confirmation,false,false,false,false,,159521.70,2026-12-07,confirmation missing/invalid/late
+UNCONF|T-00196|2026-11-27|confirmation,T-00196|2026-11-27,UNCONF,UNCONF,true,Trade Support (OTC),,chase_confirmation,false,false,false,false,,132659.65,2026-12-07,confirmation missing/invalid/late
+UNCONF|T-00197|2026-11-27|confirmation,T-00197|2026-11-27,UNCONF,UNCONF,true,Trade Support (OTC),,chase_confirmation,false,false,false,false,,83429.98,2026-12-07,confirmation missing/invalid/late

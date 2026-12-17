@@ -1,0 +1,1166 @@
+{
+  "e1": [
+    {
+      "ambiguous_expected": 6,
+      "ambiguous_found": 6,
+      "amount_differences_over_0_01": [],
+      "asof": "2026-12-04",
+      "book": "main",
+      "counted_expected": 25,
+      "counted_found": 25,
+      "extras": [],
+      "findings": [
+        {
+          "amount_usd": 39924.8343,
+          "break_id": "ALLOC|B-0025|2026-12-02|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 251298.544,
+          "break_id": "ALLOC|B-0053|2026-11-30|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 286330.379643,
+          "break_id": "CA|BK-01/AXNH|2026-12-04|income",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.212094814,
+          "break_id": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 39389.57104166667,
+          "break_id": "FIX|T-00198|2026-11-30|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 29178.628585555558,
+          "break_id": "FIX|T-00199|2026-12-02|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 125800.0,
+          "break_id": "MISSING|BR-90001|2026-11-25|broker_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1002768.11361561,
+          "break_id": "MISSING|T-00060|2026-11-25|internal_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 166110.6401023977,
+          "break_id": "PNL|BK-01/BRVQ|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.209189426,
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15861.917734128274,
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 1219039.5946143975,
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 983296.2086535145,
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15000.000000000138,
+          "break_id": "PNL|BK-02/FUT-MAR27|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 22273.992799068452,
+          "break_id": "PNL|BK-03/FX-EURUSD-1M|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1500.0000000000214,
+          "break_id": "PRICE|T-00070|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 750.0000000000107,
+          "break_id": "PRICE|T-00090|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 600.0,
+          "break_id": "PRICE|T-00150|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 500.0,
+          "break_id": "PRICE|T-00160|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 75.0,
+          "break_id": "PRICE|T-00193|2026-11-27|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21107.61742,
+          "break_id": "QTY|T-00005|2026-11-27|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21096.562710000002,
+          "break_id": "QTY|T-00040|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 8569.142417000001,
+          "break_id": "QTY|T-00050|2026-12-01|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 250796.09300000002,
+          "break_id": "QTY|T-00142|2026-12-02|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 249555.17169999998,
+          "break_id": "QTY|T-00150|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 16941.041025000482,
+          "break_id": "RATE|T-00198|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 7620.732666000218,
+          "break_id": "RATE|T-00199|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 468967.749975,
+          "break_id": "SSI|T-00010|2026-11-30|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1017671.35344292,
+          "break_id": "SSI|T-00050|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 397623.8418,
+          "break_id": "SSI|T-00080|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 378299.25015000004,
+          "break_id": "SSI|T-00090|2026-11-25|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 503379.3362,
+          "break_id": "SSI|T-00170|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 159521.7031831702,
+          "break_id": "UNCONF|T-00195|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 132659.6502375581,
+          "break_id": "UNCONF|T-00196|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 83429.97578412852,
+          "break_id": "UNCONF|T-00197|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        }
+      ],
+      "misses": [],
+      "suppressed_details": [
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        }
+      ],
+      "suppressed_expected": 4,
+      "suppressed_found": 4
+    },
+    {
+      "ambiguous_expected": 6,
+      "ambiguous_found": 6,
+      "amount_differences_over_0_01": [],
+      "asof": "2026-12-07",
+      "book": "main",
+      "counted_expected": 25,
+      "counted_found": 25,
+      "extras": [],
+      "findings": [
+        {
+          "amount_usd": 39924.8343,
+          "break_id": "ALLOC|B-0025|2026-12-02|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 251298.544,
+          "break_id": "ALLOC|B-0053|2026-11-30|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 286330.379643,
+          "break_id": "CA|BK-01/AXNH|2026-12-04|income",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.212094814,
+          "break_id": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 39389.57104166667,
+          "break_id": "FIX|T-00198|2026-11-30|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 29178.628585555558,
+          "break_id": "FIX|T-00199|2026-12-02|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 125800.0,
+          "break_id": "MISSING|BR-90001|2026-11-25|broker_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1002768.11361561,
+          "break_id": "MISSING|T-00060|2026-11-25|internal_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 166110.6401023977,
+          "break_id": "PNL|BK-01/BRVQ|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.209189426,
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15861.917734128274,
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 1219039.5946143975,
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 983296.2086535145,
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15000.000000000138,
+          "break_id": "PNL|BK-02/FUT-MAR27|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 22273.992799068452,
+          "break_id": "PNL|BK-03/FX-EURUSD-1M|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1500.0000000000214,
+          "break_id": "PRICE|T-00070|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 750.0000000000107,
+          "break_id": "PRICE|T-00090|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 600.0,
+          "break_id": "PRICE|T-00150|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 500.0,
+          "break_id": "PRICE|T-00160|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 75.0,
+          "break_id": "PRICE|T-00193|2026-11-27|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21107.61742,
+          "break_id": "QTY|T-00005|2026-11-27|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21096.562710000002,
+          "break_id": "QTY|T-00040|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 8569.142417000001,
+          "break_id": "QTY|T-00050|2026-12-01|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 250796.09300000002,
+          "break_id": "QTY|T-00142|2026-12-02|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 249555.17169999998,
+          "break_id": "QTY|T-00150|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 16941.041025000482,
+          "break_id": "RATE|T-00198|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 7620.732666000218,
+          "break_id": "RATE|T-00199|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 468967.749975,
+          "break_id": "SSI|T-00010|2026-11-30|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1017671.35344292,
+          "break_id": "SSI|T-00050|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 397623.8418,
+          "break_id": "SSI|T-00080|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 378299.25015000004,
+          "break_id": "SSI|T-00090|2026-11-25|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 503379.3362,
+          "break_id": "SSI|T-00170|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 159521.7031831702,
+          "break_id": "UNCONF|T-00195|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 132659.6502375581,
+          "break_id": "UNCONF|T-00196|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 83429.97578412852,
+          "break_id": "UNCONF|T-00197|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        }
+      ],
+      "misses": [],
+      "suppressed_details": [
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        }
+      ],
+      "suppressed_expected": 4,
+      "suppressed_found": 4
+    },
+    {
+      "ambiguous_expected": 6,
+      "ambiguous_found": 6,
+      "amount_differences_over_0_01": [],
+      "asof": "2026-12-04",
+      "book": "prevalence",
+      "counted_expected": 25,
+      "counted_found": 25,
+      "extras": [],
+      "findings": [
+        {
+          "amount_usd": 39924.8343,
+          "break_id": "ALLOC|B-0025|2026-12-02|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 251298.544,
+          "break_id": "ALLOC|B-0053|2026-11-30|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 286330.379643,
+          "break_id": "CA|BK-01/AXNH|2026-12-04|income",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.212094814,
+          "break_id": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 39389.57104166667,
+          "break_id": "FIX|T-00198|2026-11-30|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 29178.628585555558,
+          "break_id": "FIX|T-00199|2026-12-02|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 125800.0,
+          "break_id": "MISSING|BR-90001|2026-11-25|broker_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1002768.11361561,
+          "break_id": "MISSING|T-00060|2026-11-25|internal_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 166110.6401023977,
+          "break_id": "PNL|BK-01/BRVQ|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.209189426,
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15861.917734128274,
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 1219039.5946143975,
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 983296.2086535145,
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15000.000000000138,
+          "break_id": "PNL|BK-02/FUT-MAR27|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 22273.992799068452,
+          "break_id": "PNL|BK-03/FX-EURUSD-1M|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1500.0000000000214,
+          "break_id": "PRICE|T-00070|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 750.0000000000107,
+          "break_id": "PRICE|T-00090|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 600.0,
+          "break_id": "PRICE|T-00150|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 500.0,
+          "break_id": "PRICE|T-00160|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 75.0,
+          "break_id": "PRICE|T-00193|2026-11-27|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21107.61742,
+          "break_id": "QTY|T-00005|2026-11-27|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21096.562710000002,
+          "break_id": "QTY|T-00040|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 8569.142417000001,
+          "break_id": "QTY|T-00050|2026-12-01|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 250796.09300000002,
+          "break_id": "QTY|T-00142|2026-12-02|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 249555.17169999998,
+          "break_id": "QTY|T-00150|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 16941.041025000482,
+          "break_id": "RATE|T-00198|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 7620.732666000218,
+          "break_id": "RATE|T-00199|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 468967.749975,
+          "break_id": "SSI|T-00010|2026-11-30|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1017671.35344292,
+          "break_id": "SSI|T-00050|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 397623.8418,
+          "break_id": "SSI|T-00080|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 378299.25015000004,
+          "break_id": "SSI|T-00090|2026-11-25|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 503379.3362,
+          "break_id": "SSI|T-00170|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 159521.7031831702,
+          "break_id": "UNCONF|T-00195|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 132659.6502375581,
+          "break_id": "UNCONF|T-00196|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 83429.97578412852,
+          "break_id": "UNCONF|T-00197|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        }
+      ],
+      "misses": [],
+      "suppressed_details": [
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        }
+      ],
+      "suppressed_expected": 4,
+      "suppressed_found": 4
+    },
+    {
+      "ambiguous_expected": 6,
+      "ambiguous_found": 6,
+      "amount_differences_over_0_01": [],
+      "asof": "2026-12-07",
+      "book": "prevalence",
+      "counted_expected": 25,
+      "counted_found": 25,
+      "extras": [],
+      "findings": [
+        {
+          "amount_usd": 39924.8343,
+          "break_id": "ALLOC|B-0025|2026-12-02|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 251298.544,
+          "break_id": "ALLOC|B-0053|2026-11-30|alloc_qty",
+          "code": "ALLOC",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 286330.379643,
+          "break_id": "CA|BK-01/AXNH|2026-12-04|income",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.212094814,
+          "break_id": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "code": "CA",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 39389.57104166667,
+          "break_id": "FIX|T-00198|2026-11-30|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 29178.628585555558,
+          "break_id": "FIX|T-00199|2026-12-02|accrual",
+          "code": "FIX",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 125800.0,
+          "break_id": "MISSING|BR-90001|2026-11-25|broker_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1002768.11361561,
+          "break_id": "MISSING|T-00060|2026-11-25|internal_only",
+          "code": "MISSING",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 166110.6401023977,
+          "break_id": "PNL|BK-01/BRVQ|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 24128493.209189426,
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15861.917734128274,
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 1219039.5946143975,
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 983296.2086535145,
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "code": "PNL",
+          "suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "amount_usd": 15000.000000000138,
+          "break_id": "PNL|BK-02/FUT-MAR27|2026-12-02|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 22273.992799068452,
+          "break_id": "PNL|BK-03/FX-EURUSD-1M|2026-12-01|residual",
+          "code": "PNL",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1500.0000000000214,
+          "break_id": "PRICE|T-00070|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 750.0000000000107,
+          "break_id": "PRICE|T-00090|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 600.0,
+          "break_id": "PRICE|T-00150|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 500.0,
+          "break_id": "PRICE|T-00160|2026-11-25|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 75.0,
+          "break_id": "PRICE|T-00193|2026-11-27|price",
+          "code": "PRICE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21107.61742,
+          "break_id": "QTY|T-00005|2026-11-27|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 21096.562710000002,
+          "break_id": "QTY|T-00040|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 8569.142417000001,
+          "break_id": "QTY|T-00050|2026-12-01|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 250796.09300000002,
+          "break_id": "QTY|T-00142|2026-12-02|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 249555.17169999998,
+          "break_id": "QTY|T-00150|2026-11-25|qty",
+          "code": "QTY",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 16941.041025000482,
+          "break_id": "RATE|T-00198|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 7620.732666000218,
+          "break_id": "RATE|T-00199|2026-11-25|rate",
+          "code": "RATE",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 468967.749975,
+          "break_id": "SSI|T-00010|2026-11-30|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 1017671.35344292,
+          "break_id": "SSI|T-00050|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 397623.8418,
+          "break_id": "SSI|T-00080|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 378299.25015000004,
+          "break_id": "SSI|T-00090|2026-11-25|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 503379.3362,
+          "break_id": "SSI|T-00170|2026-12-01|ssi_broker",
+          "code": "SSI",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 159521.7031831702,
+          "break_id": "UNCONF|T-00195|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 132659.6502375581,
+          "break_id": "UNCONF|T-00196|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        },
+        {
+          "amount_usd": 83429.97578412852,
+          "break_id": "UNCONF|T-00197|2026-11-27|confirmation",
+          "code": "UNCONF",
+          "suppressed_by": null
+        }
+      ],
+      "misses": [],
+      "suppressed_details": [
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-01|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-02|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-03|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        },
+        {
+          "break_id": "PNL|BK-01/DWNF|2026-12-04|residual",
+          "expected_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking",
+          "found_suppressed_by": "CA|BK-01/DWNF|2026-12-01|split_booking"
+        }
+      ],
+      "suppressed_expected": 4,
+      "suppressed_found": 4
+    }
+  ],
+  "e8": [
+    {
+      "date": "2026-11-25",
+      "order": 2,
+      "residual_usd": -564.7337413671626,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-11-27",
+      "order": 2,
+      "residual_usd": -969.6937394373529,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-11-30",
+      "order": 2,
+      "residual_usd": -1868.0642753508037,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-01",
+      "order": 2,
+      "residual_usd": -660.4081837306536,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-02",
+      "order": 2,
+      "residual_usd": -687.7247214734775,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-03",
+      "order": 2,
+      "residual_usd": -1332.0697037152731,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-04",
+      "order": 2,
+      "residual_usd": -425.17163354110147,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-11-25",
+      "order": 1,
+      "residual_usd": -526.9110275976461,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-11-27",
+      "order": 1,
+      "residual_usd": -969.5878113731525,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-11-30",
+      "order": 1,
+      "residual_usd": -1848.3720541296302,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-01",
+      "order": 1,
+      "residual_usd": -647.9540570254013,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-02",
+      "order": 1,
+      "residual_usd": -651.666016117144,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    },
+    {
+      "date": "2026-12-03",
+      "order": 1,
+      "residual_usd": 8301.646474918098,
+      "threshold_usd": 5000.0,
+      "within_threshold": false
+    },
+    {
+      "date": "2026-12-04",
+      "order": 1,
+      "residual_usd": -425.1708461768938,
+      "threshold_usd": 5000.0,
+      "within_threshold": true
+    }
+  ],
+  "near_misses": [
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-01",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-02",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    },
+    {
+      "asof": "2026-11-27",
+      "flagged": false,
+      "near_miss_id": "NM-03",
+      "passed": true,
+      "where_checked": "broken book, 27 and 28 Nov"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-04",
+      "passed": true,
+      "where_checked": "throwaway clean DB, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-05",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-06",
+      "passed": true,
+      "where_checked": "clean DB, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-07",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-08",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-09",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    },
+    {
+      "asof": "2026-12-07",
+      "flagged": false,
+      "near_miss_id": "NM-10",
+      "passed": true,
+      "where_checked": "broken book, 7 Dec"
+    }
+  ],
+  "near_misses_expected": 10,
+  "near_misses_flagged": 0
+}

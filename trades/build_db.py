@@ -6,7 +6,7 @@ import sqlite3
 
 from trades.contract import TABLES
 from trades.make_data import DEFAULT_OUT
-from trades.validate_data import validate
+from trades.validate_data import validate, validate_structure
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "runs" / "s2" / "trades.db"
@@ -44,10 +44,14 @@ def build(
     db_path: Path | str = DEFAULT_DB,
     *,
     verify_manifest: bool = True,
+    run_validation: bool = True,
 ) -> dict[str, int]:
     data_dir = Path(data_dir)
     db_path = Path(db_path)
-    errors, _ = validate(data_dir, stage="pre", verify_manifest=verify_manifest)
+    if run_validation:
+        errors, _ = validate(data_dir, stage="pre", verify_manifest=verify_manifest)
+    else:
+        errors = validate_structure(data_dir)
     if errors:
         raise ValueError("pre-validation failed: " + "; ".join(errors))
     db_path.parent.mkdir(parents=True, exist_ok=True)

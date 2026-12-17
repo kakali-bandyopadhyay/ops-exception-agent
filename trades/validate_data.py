@@ -141,8 +141,7 @@ def _option_sizing(data: dict[str, list[dict]]) -> dict:
     }
 
 
-def validate(data_dir: Path | str = DEFAULT_OUT, stage: str = "pre", verify_manifest: bool = True) -> tuple[list[str], dict]:
-    data_dir = Path(data_dir)
+def _load_structural_data(data_dir: Path) -> tuple[list[str], dict[str, list[dict]], bool]:
     errors = []
     data = {}
     for table, (columns, key) in TABLES.items():
@@ -165,7 +164,7 @@ def validate(data_dir: Path | str = DEFAULT_OUT, stage: str = "pre", verify_mani
         except (OSError, csv.Error) as exc:
             errors.append(f"{table}: {exc}")
     if errors:
-        return errors, {}
+        return errors, data, False
 
     def fk(rows, field, known, label):
         for row in rows:
@@ -192,6 +191,26 @@ def validate(data_dir: Path | str = DEFAULT_OUT, stage: str = "pre", verify_mani
     fk(data["sensitivities"], "instrument_id", set(instruments), "sensitivities")
     fk(data["opening_positions"], "instrument_id", set(instruments), "opening_positions")
     fk(data["pnl_reported"], "instrument_id", set(instruments), "pnl_reported")
+    return errors, data, True
+
+
+def validate_structure(data_dir: Path | str = DEFAULT_OUT) -> list[str]:
+    """Check CSV contracts, keys, and foreign keys without economic validation."""
+    errors, _, _ = _load_structural_data(Path(data_dir))
+    return errors
+
+
+def validate(data_dir: Path | str = DEFAULT_OUT, stage: str = "pre", verify_manifest: bool = True) -> tuple[list[str], dict]:
+    data_dir = Path(data_dir)
+    errors, data, structurally_readable = _load_structural_data(data_dir)
+    if not structurally_readable:
+        return errors, {}
+    instruments = {r["instrument_id"]: r for r in data["instruments"]}
+    cptys = {r["cpty_id"] for r in data["counterparties"]}
+    block_ids = {r["block_id"] for r in data["blocks"]}
+    trade_ids = {r["trade_id"] for r in data["trades_internal"]}
+    ca_ids = {r["ca_id"] for r in data["corporate_actions"]}
+    book_ids = {r["id"] for r in BOOKS}
     for table in ("opening_positions", "pnl_reported"):
         for row in data[table]:
             if row.get("book") not in book_ids:

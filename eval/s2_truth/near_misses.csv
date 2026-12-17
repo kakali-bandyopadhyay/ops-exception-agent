@@ -1,0 +1,11 @@
+near_miss_id,case,where,change_check
+NM-01,price exactly 2 bps,broken book,"T-00020 price × 1.0002, repr()"
+NM-02,confirmed at deadline,broken book,T-00200 confirmed_at 2026-11-27T23:59:59
+NM-03,Thanksgiving T+1,"broken book, asof 27 Nov",no UNCONF on 27 Nov; all three on 28 Nov
+NM-04,Fri 4 Dec OTC,throwaway clean DB,"move T-00195, broker and block to 4 Dec, delete confirmation"
+NM-05,late fixing,broken book,SWP-C publication 8 Dec and income zero on 27 Nov
+NM-06,split correctly booked,clean DB,BK-01 only holder; no CA or PNL
+NM-07,allocations equal block,broken book,B-0011 T-00040 QTY only
+NM-08,residual exactly 1 threshold,broken book,CSDR 30 Nov residual = threshold
+NM-09,SSI case and spaces,broken book,T-00030 broker BIC lowercase padded spaces
+NM-10,swap rate boundary,broken book,T-00200 rate and price +0.000005

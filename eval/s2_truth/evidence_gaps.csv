@@ -1,0 +1,6 @@
+gap_id,break_id,table,key,reason
+a,PRICE|T-00193|2026-11-27|price,market_moves,OPT-DEC26-5050C|2026-11-27,missing market evidence
+b,QTY|T-00040|2026-11-25|qty,trades_internal,T-00039,other allocations of B-0011 omitted
+b,QTY|T-00040|2026-11-25|qty,trades_internal,T-00041,other allocations of B-0011 omitted
+b,QTY|T-00040|2026-11-25|qty,broker_records,BR-00039,other allocations of B-0011 omitted
+b,QTY|T-00040|2026-11-25|qty,broker_records,BR-00041,other allocations of B-0011 omitted
