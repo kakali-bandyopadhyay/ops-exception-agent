@@ -56,3 +56,13 @@ Cases with a write action take ~60% longer and cost ~75% more. **Action (S1):** 
 - Design: a row is flagged only when |residual| is more than USD 0.005 above the threshold, because stored P&L is rounded to 10 significant digits.
 - Known limit: while a split stays unbooked, P&L breaks on every later day, not only the ex-date. The matcher suppresses only the ex-date today; this changes in step 3c.
 - Status: break injection (3c) and the agent steps are not built yet.
+## S2 step 3c – break injection and detection results (17 Dec 2026)
+- Scope: `trades/make_breaks.py` injects a fixed set of breaks into the clean book and writes the answer key to `eval/s2_truth/`, outside the database. `trades/run_e1_e8.py` compares the matcher's output with that key. Simulated book, synthetic data; breaks are deliberately oversampled.
+- E1, detection: 25/25 breaks, 6/6 findings on the 3 ambiguous trades, 0 false positives, 0/10 near-misses flagged, and 4/4 P&L cascades linked to the missed split. Amounts at risk match the key within USD 0.01 (compared at 7 Dec). The result is the same on a 1,000-trade book with the same breaks. Numbers: `results/s2/e1_e8.md`.
+- E8, gamma: on 3 Dec the option residual is USD −1,332.07 with delta + gamma and USD 8,301.65 with delta only, against a USD 5,000 threshold. Every other day is within the threshold both ways.
+- Design – split window (`trades/matcher.py`, written by Kakali): while a stock split is unbooked, P&L breaks on that book and stock from the ex-date onwards are linked to the split, so one missed booking is one incident instead of a new break every day. A missed dividend opens no window, because it only affects income.
+- Cost of that rule: an unrelated P&L problem on the same stock is hidden until the split is booked. The booking table has no booking date, so the rule also relies on P&L being restated after a late booking.
+- Finding – a near-miss check must be able to fail: three of the ten first checks passed even when the near-miss was turned into a real break (wrong as-of date or wrong field). Fix: each check now has a paired test that pushes the case just over its line and expects a flag; 10/10 do.
+- Finding – withheld evidence can leak: for most instruments the next day's sensitivities row repeats the previous close, so hiding one price hides nothing. The missing-price case therefore uses the index option. Known limit: its close can still be worked out from reported P&L, so the agent's tools must not expose that table directly.
+- Coverage: eight near-misses run in the injected book; the 4 Dec trade runs on a modified copy and the correctly booked split on the clean book, because the main book can't hold them.
+- Status: the gate, case store and agent steps are not built yet.
